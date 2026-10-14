@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piscok Lumer - Katalog</title>
+</head>
+<body>
+  <a href="#konten-utama">Lewati ke konten utama</a>
+
+  <header>
+    <h1>Piscok Lumer</h1>
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html" aria-current="page">Katalog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+    <h2>Katalog Produk</h2>
+
+    <section aria-labelledby="judul-produk">
+      <h3 id="judul-produk">Daftar Produk</h3>
+
+      <article id="coklat">
+        <h4>Piscok Coklat Klasik</h4>
+        <img src="images/piscok_coklat.jpg" alt="Piscok coklat klasik dengan lapisan cokelat lumer" width="200">
+        <p>Pisang cokelat klasik dengan lapisan cokelat lumer.</p>
+      </article>
+
+      <article id="keju">
+        <h4>Piscok Keju</h4>
+        <img src="images/piscok_keju.jpg" alt="Piscok dengan taburan keju parut" width="200">
+        <p>Perpaduan cokelat dan keju yang gurih manis.</p>
+      </article>
+
+      <article id="matcha">
+        <h4>Piscok Matcha</h4>
+        <img src="images/piscok_matcha.jpg" alt="Piscok dengan lelehan saus matcha" width="200">
+        <p>Isian matcha yang lembut dan wangi.</p>
+      </article>
+
+      <article id="strawbery">
+        <h4>Piscok Strawbery</h4>
+        <img src="images/piscok_strawberry.jpg" alt="Piscok dengan saus strawbery merah muda" width="200">
+        <p>Saus strawbery manis dengan garis cokelat di atasnya.</p>
+      </article>
+
+      <article id="tiramisu">
+        <h4>Piscok Tiramisu</h4>
+        <img src="images/piscok_tiramisu.jpg" alt="Piscok dengan saus tiramisu" width="200">
+        <p>Rasa tiramisu yang creamy dan manis pas.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="judul-harga">
+      <h3 id="judul-harga">Daftar Harga</h3>
+      <table>
+        <caption>Harga produk Piscok Lumer</caption>
+        <thead>
+          <tr>
+            <th scope="col">Produk</th>
+            <th scope="col">Isi per Porsi</th>
+            <th scope="col">Harga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Piscok Coklat Klasik</th><td>5 pcs</td><td>Rp10.000</td></tr>
+          <tr><th scope="row">Piscok Keju</th><td>5 pcs</td><td>Rp12.000</td></tr>
+          <tr><th scope="row">Piscok Matcha</th><td>5 pcs</td><td>Rp15.000</td></tr>
+          <tr><th scope="row">Piscok Strawbery</th><td>5 pcs</td><td>Rp14.000</td></tr>
+          <tr><th scope="row">Piscok Tiramisu</th><td>5 pcs</td><td>Rp15.000</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="judul-kontak">
+      <h3 id="judul-kontak">Hubungi Kami</h3>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Form Kontak</legend>
+
+          <p>
+            <label for="nama">Nama</label><br>
+            <input type="text" id="nama" name="nama" required minlength="3" title="Minimal 3 huruf" autocomplete="name">
+          </p>
+
+          <p>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </p>
+
+          <p>
+            <label for="hp">No. HP</label><br>
+            <input type="tel" id="hp" name="hp" pattern="[0-9]{10,13}"  title="Isi 10 sampai 13 angka" placeholder="08xxxxxxxxxx" autocomplete="tel">
+          </p>
+
+          <p>
+            <label for="produk">Produk yang diminati</label><br>
+            <select id="produk" name="produk" required>
+              <option value="">-- Pilih produk --</option>
+              <option>Piscok Coklat Klasik</option>
+              <option>Piscok Keju</option>
+              <option>Piscok Matcha</option>
+              <option>Piscok Strawbery</option>
+              <option>Piscok Tiramisu</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="pesan">Pesan</label><br>
+            <textarea id="pesan" name="pesan" rows="4" required minlength="10"></textarea>
+          </p>
+
+          <button type="submit">Kirim</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Piscok Lumer</p>
+  </footer>
+</body>
+</html>   
