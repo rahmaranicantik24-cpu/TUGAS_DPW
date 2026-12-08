@@ -4,14 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Piscok Lumer - Katalog</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <style>
+    /* Penyesuaian warna untuk mode gelap (CSS Variables dari style.css tetap dipakai) */
+    .dark h1, .dark h2, .dark h3, .dark h4, .dark legend,
+    .dark caption, .dark tbody th { color: #fde68a; }
+    .dark table, .dark form { background-color: #292524; }
+    .dark tbody tr:nth-child(even) { background-color: #1c1917; }
+    .dark th, .dark td { border-color: #57534e; }
+  </style>
 </head>
-<body>
+<body class="dark:bg-stone-900 dark:text-amber-50 transition-colors duration-300">
   <a href="#konten-utama">Lewati ke konten utama</a>
 
   <header>
-    <h1>Piscok Lumer</h1>
+    <div class="flex flex-wrap items-center justify-between">
+      <h1 class="text-3xl md:text-4xl font-bold">Piscok Lumer</h1>
+      <button type="button"
+              onclick="document.documentElement.classList.toggle('dark')"
+              class="m-4 rounded-lg border-2 border-amber-200 px-3 py-1 text-sm text-amber-200 hover:bg-amber-500 hover:text-amber-950 transition duration-200">
+        Mode gelap
+      </button>
+    </div>
     <nav aria-label="Navigasi utama">
-      <ul>
+      <ul class="flex flex-col sm:flex-row">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="katalog.html" aria-current="page">Katalog</a></li>
       </ul>
@@ -24,82 +42,86 @@
     <section aria-labelledby="judul-produk">
       <h3 id="judul-produk">Daftar Produk</h3>
 
-      <article id="coklat">
-        <h4>Piscok Coklat Klasik</h4>
-        <img src="images/piscok_coklat.jpg" alt="Piscok coklat klasik dengan lapisan cokelat lumer" width="200">
-        <p>Pisang cokelat klasik dengan lapisan cokelat lumer.</p>
-      </article>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article id="coklat" class="mb-0 dark:bg-stone-800 hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          <h4>Piscok Coklat Klasik</h4>
+          <img src="images/piscok_coklat.jpg" alt="Piscok coklat klasik dengan lapisan cokelat lumer" class="w-full h-48 object-cover">
+          <p>Pisang cokelat klasik dengan lapisan cokelat lumer.</p>
+        </article>
 
-      <article id="keju">
-        <h4>Piscok Keju</h4>
-        <img src="images/piscok_keju.jpg" alt="Piscok dengan taburan keju parut" width="200">
-        <p>Perpaduan cokelat dan keju yang gurih manis.</p>
-      </article>
+        <article id="keju" class="mb-0 dark:bg-stone-800 hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          <h4>Piscok Keju</h4>
+          <img src="images/piscok_keju.jpg" alt="Piscok dengan taburan keju parut" class="w-full h-48 object-cover">
+          <p>Perpaduan cokelat dan keju yang gurih manis.</p>
+        </article>
 
-      <article id="matcha">
-        <h4>Piscok Matcha</h4>
-        <img src="images/piscok_matcha.jpg" alt="Piscok dengan lelehan saus matcha" width="200">
-        <p>Isian matcha yang lembut dan wangi.</p>
-      </article>
+        <article id="matcha" class="mb-0 dark:bg-stone-800 hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          <h4>Piscok Matcha</h4>
+          <img src="images/piscok_matcha.jpg" alt="Piscok dengan lelehan saus matcha" class="w-full h-48 object-cover">
+          <p>Isian matcha yang lembut dan wangi.</p>
+        </article>
 
-      <article id="strawbery">
-        <h4>Piscok Strawbery</h4>
-        <img src="images/piscok_strawberry.jpg" alt="Piscok dengan saus strawbery merah muda" width="200">
-        <p>Saus strawbery manis dengan garis cokelat di atasnya.</p>
-      </article>
+        <article id="strawbery" class="mb-0 dark:bg-stone-800 hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          <h4>Piscok Strawbery</h4>
+          <img src="images/piscok_strawberry.jpg" alt="Piscok dengan saus strawbery merah muda" class="w-full h-48 object-cover">
+          <p>Saus strawbery manis dengan garis cokelat di atasnya.</p>
+        </article>
 
-      <article id="tiramisu">
-        <h4>Piscok Tiramisu</h4>
-        <img src="images/piscok_tiramisu.jpg" alt="Piscok dengan saus tiramisu" width="200">
-        <p>Rasa tiramisu yang creamy dan manis pas.</p>
-      </article>
+        <article id="tiramisu" class="mb-0 dark:bg-stone-800 hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          <h4>Piscok Tiramisu</h4>
+          <img src="images/piscok_tiramisu.jpg" alt="Piscok dengan saus tiramisu" class="w-full h-48 object-cover">
+          <p>Rasa tiramisu yang creamy dan manis pas.</p>
+        </article>
+      </div>
     </section>
 
     <section aria-labelledby="judul-harga">
       <h3 id="judul-harga">Daftar Harga</h3>
-      <table>
-        <caption>Harga produk Piscok Lumer</caption>
-        <thead>
-          <tr>
-            <th scope="col">Produk</th>
-            <th scope="col">Isi per Porsi</th>
-            <th scope="col">Harga</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Piscok Coklat Klasik</th><td>5 pcs</td><td>Rp10.000</td></tr>
-          <tr><th scope="row">Piscok Keju</th><td>5 pcs</td><td>Rp12.000</td></tr>
-          <tr><th scope="row">Piscok Matcha</th><td>5 pcs</td><td>Rp15.000</td></tr>
-          <tr><th scope="row">Piscok Strawbery</th><td>5 pcs</td><td>Rp14.000</td></tr>
-          <tr><th scope="row">Piscok Tiramisu</th><td>5 pcs</td><td>Rp15.000</td></tr>
-        </tbody>
-      </table>
+      <div class="overflow-x-auto rounded-xl shadow-md">
+        <table class="w-full">
+          <caption>Harga produk Piscok Lumer</caption>
+          <thead>
+            <tr>
+              <th scope="col">Produk</th>
+              <th scope="col">Isi per Porsi</th>
+              <th scope="col">Harga</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Piscok Coklat Klasik</th><td>5 pcs</td><td>Rp10.000</td></tr>
+            <tr><th scope="row">Piscok Keju</th><td>5 pcs</td><td>Rp12.000</td></tr>
+            <tr><th scope="row">Piscok Matcha</th><td>5 pcs</td><td>Rp15.000</td></tr>
+            <tr><th scope="row">Piscok Strawbery</th><td>5 pcs</td><td>Rp14.000</td></tr>
+            <tr><th scope="row">Piscok Tiramisu</th><td>5 pcs</td><td>Rp15.000</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="judul-kontak">
       <h3 id="judul-kontak">Hubungi Kami</h3>
-      <form action="#" method="post">
+      <form action="#" method="post" class="w-full max-w-lg">
         <fieldset>
           <legend>Form Kontak</legend>
 
           <p>
             <label for="nama">Nama</label><br>
-            <input type="text" id="nama" name="nama" required minlength="3" title="Minimal 3 huruf" autocomplete="name">
+            <input type="text" id="nama" name="nama" required minlength="3" title="Minimal 3 huruf" autocomplete="name" class="focus:ring-4 focus:ring-blue-300">
           </p>
 
           <p>
             <label for="email">Email</label><br>
-            <input type="email" id="email" name="email" required autocomplete="email">
+            <input type="email" id="email" name="email" required autocomplete="email" class="focus:ring-4 focus:ring-blue-300">
           </p>
 
           <p>
             <label for="hp">No. HP</label><br>
-            <input type="tel" id="hp" name="hp" pattern="[0-9]{10,13}"  title="Isi 10 sampai 13 angka" placeholder="08xxxxxxxxxx" autocomplete="tel">
+            <input type="tel" id="hp" name="hp" pattern="[0-9]{10,13}" title="Isi 10 sampai 13 angka" placeholder="08xxxxxxxxxx" autocomplete="tel" class="focus:ring-4 focus:ring-blue-300">
           </p>
 
           <p>
             <label for="produk">Produk yang diminati</label><br>
-            <select id="produk" name="produk" required>
+            <select id="produk" name="produk" required class="focus:ring-4 focus:ring-blue-300">
               <option value="">-- Pilih produk --</option>
               <option>Piscok Coklat Klasik</option>
               <option>Piscok Keju</option>
@@ -111,10 +133,10 @@
 
           <p>
             <label for="pesan">Pesan</label><br>
-            <textarea id="pesan" name="pesan" rows="4" required minlength="10"></textarea>
+            <textarea id="pesan" name="pesan" rows="4" required minlength="10" class="focus:ring-4 focus:ring-blue-300"></textarea>
           </p>
 
-          <button type="submit">Kirim</button>
+          <button type="submit" class="w-full sm:w-auto">Kirim</button>
         </fieldset>
       </form>
     </section>
@@ -124,4 +146,4 @@
     <p>&copy; 2026 Piscok Lumer</p>
   </footer>
 </body>
-</html>   
+</html>
