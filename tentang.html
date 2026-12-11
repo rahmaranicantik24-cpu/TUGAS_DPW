@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piscok Lumer - Tentang Kami</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tambahan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+</head>
+<body class="dark:bg-stone-900 dark:text-amber-50 transition-colors duration-300">
+  <a href="#konten-utama">Lewati ke konten utama</a>
+
+  <header>
+    <h1 class="text-3xl md:text-4xl font-bold">Piscok Lumer</h1>
+    <nav aria-label="Navigasi utama">
+      <ul class="flex flex-col sm:flex-row">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><a href="detail-produk.html">Detail Produk</a></li>
+        <li><a href="tentang.html" aria-current="page">Tentang Kami</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+    <button id="toggle-dark" type="button" aria-pressed="false"
+            class="m-3 rounded-lg border-2 border-amber-200 px-3 py-1 text-sm text-amber-200 hover:bg-amber-500 hover:text-amber-950 transition">
+      Mode gelap
+    </button>
+  </header>
+
+  <main id="konten-utama">
+    <h2 class="text-3xl md:text-4xl font-bold font-serif mb-6">Tentang Kami</h2>
+
+    <section aria-labelledby="judul-cerita" class="mb-10">
+      <h3 id="judul-cerita" class="text-xl md:text-2xl font-semibold font-serif mb-4">Cerita Kami</h3>
+      <p class="mb-3">Piscok Lumer berawal dari kesukaan pada pisang cokelat yang hangat dan lumer. Kami ingin menghadirkan camilan sederhana yang enak, dengan harga yang ramah di kantong.</p>
+      <p>Setiap porsi dibuat dari pisang pilihan dan cokelat yang meleleh di setiap gigitan, dari rasa klasik sampai varian keju, matcha, strawbery, dan tiramisu.</p>
+    </section>
+
+    <section aria-labelledby="judul-nilai" class="mb-10">
+      <h3 id="judul-nilai" class="text-xl md:text-2xl font-semibold font-serif mb-4">Yang Kami Pegang</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4 list-none pl-0">
+        <li class="bg-white dark:bg-stone-800 rounded-xl shadow-md p-5"><strong class="block mb-1">Bahan pilihan</strong>Pisang matang sempurna dan cokelat premium.</li>
+        <li class="bg-white dark:bg-stone-800 rounded-xl shadow-md p-5"><strong class="block mb-1">Rasa beragam</strong>Lima varian untuk selera yang berbeda.</li>
+        <li class="bg-white dark:bg-stone-800 rounded-xl shadow-md p-5"><strong class="block mb-1">Harga ramah</strong>Camilan enak yang terjangkau.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="judul-cta" class="rounded-xl bg-amber-200 dark:bg-stone-800 shadow-lg p-6 md:p-8 text-center">
+      <h2 id="judul-cta" class="text-2xl md:text-3xl font-bold font-serif mb-4">Sudah ingin mencoba?</h2>
+      <p class="mb-5 mx-auto text-center">Pilih rasa favoritmu dan pesan sekarang, dibuat segar untukmu.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="katalog.html" class="btn inline-block rounded-lg bg-amber-900 px-5 py-2.5 font-bold text-white no-underline hover:bg-amber-500 hover:text-amber-950 transition duration-200">Lihat Katalog</a>
+        <a href="kontak.html" class="btn inline-block rounded-lg border-2 border-amber-900 px-5 py-2 font-bold text-amber-900 no-underline hover:bg-amber-900 hover:text-white transition duration-200 dark:border-amber-200 dark:text-amber-200">Pesan Sekarang</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Beranda</a> | <a href="katalog.html">Katalog</a> | <a href="detail-produk.html">Detail Produk</a> | <a href="tentang.html">Tentang</a> | <a href="kontak.html">Kontak</a></p>
+    <p>&copy; 2026 Piscok Lumer</p>
+  </footer>
+
+  <!-- SCRIPT PUNYAMU, AKU IKUTIN PERSIS -->
+  <script>
+    const tombol = document.getElementById('toggle-dark');
+    const html = document.documentElement;
+    if (localStorage.getItem('tema') === 'gelap') {
+      html.classList.add('dark');
+      tombol.textContent = 'Mode terang';
+      tombol.setAttribute('aria-pressed', 'true');
+    }
+    tombol.addEventListener('click', function() {
+      const isGelap = html.classList.toggle('dark');
+      tombol.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
+      tombol.setAttribute('aria-pressed', isGelap);
+      localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
+    });
+  </script>
+</body>
+</html>

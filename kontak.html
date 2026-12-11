@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piscok Lumer - Kontak</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tambahan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+</head>
+<body class="dark:bg-stone-900 dark:text-amber-50 transition-colors duration-300">
+  <a href="#konten-utama">Lewati ke konten utama</a>
+
+  <header>
+    <h1 class="text-3xl md:text-4xl font-bold">Piscok Lumer</h1>
+    <nav aria-label="Navigasi utama">
+      <ul class="flex flex-col sm:flex-row">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><a href="detail-produk.html">Detail Produk</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="kontak.html" aria-current="page">Kontak</a></li>
+      </ul>
+    </nav>
+    <button id="toggle-dark" type="button" aria-pressed="false"
+            class="m-3 rounded-lg border-2 border-amber-200 px-3 py-1 text-sm text-amber-200 hover:bg-amber-500 hover:text-amber-950 transition">
+      Mode gelap
+    </button>
+  </header>
+
+  <main id="konten-utama">
+    <h2 class="text-3xl md:text-4xl font-bold font-serif mb-6">Kontak Kami</h2>
+
+    <section aria-labelledby="judul-info" class="mb-10">
+      <h3 id="judul-info" class="text-xl md:text-2xl font-semibold font-serif mb-4">Hubungi Kami</h3>
+      <p class="mb-4">Pesan Piscok Lumer bisa lewat WhatsApp. Kami balas secepatnya ya!</p>
+      <ul class="list-none pl-0 space-y-2">
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/6281234567890">+62 812-3456-7890</a></li>
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/piscoklumer">@piscoklumer</a></li>
+        <li><strong>Jam Buka:</strong> Setiap hari, 10.00 - 21.00 WIB</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="judul-form" class="bg-white dark:bg-stone-800 rounded-xl shadow-lg p-6 mb-10">
+      <h3 id="judul-form" class="text-xl md:text-2xl font-semibold font-serif mb-4">Form Pesan</h3>
+      <form id="form-pesan">
+        <div class="mb-4">
+          <label for="nama" class="block font-semibold mb-1">Nama</label>
+          <input id="nama" type="text" required placeholder="Nama kamu" class="w-full rounded-lg border px-3 py-2 text-stone-900">
+        </div>
+        <div class="mb-4">
+          <label for="pesanan" class="block font-semibold mb-1">Pesanan</label>
+          <select id="pesanan" class="w-full rounded-lg border px-3 py-2 text-stone-900">
+            <option>Piscok Coklat Klasik - Rp10.000</option>
+            <option>Piscok Keju - Rp12.000</option>
+            <option>Piscok Matcha - Rp15.000</option>
+            <option>Piscok Strawberry - Rp14.000</option>
+            <option>Piscok Tiramisu - Rp15.000</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label for="catatan" class="block font-semibold mb-1">Catatan</label>
+          <textarea id="catatan" rows="3" placeholder="Contoh: Tanpa keju, pedas, dll" class="w-full rounded-lg border px-3 py-2 text-stone-900"></textarea>
+        </div>
+        <button type="submit" class="btn inline-block rounded-lg bg-amber-900 px-5 py-2.5 font-bold text-white no-underline hover:bg-amber-500 hover:text-amber-950 transition duration-200">Kirim ke WhatsApp</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="judul-cta" class="rounded-xl bg-amber-200 dark:bg-stone-800 shadow-lg p-6 md:p-8 text-center">
+      <h2 id="judul-cta" class="text-2xl md:text-3xl font-bold font-serif mb-4">Sudah ingin mencoba?</h2>
+      <p class="mb-5 mx-auto text-center">Pilih rasa favoritmu dan pesan sekarang, dibuat segar untukmu.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="katalog.html" class="btn inline-block rounded-lg bg-amber-900 px-5 py-2.5 font-bold text-white no-underline hover:bg-amber-500 hover:text-amber-950 transition duration-200">Lihat Katalog</a>
+        <a href="tentang.html" class="btn inline-block rounded-lg border-2 border-amber-900 px-5 py-2 font-bold text-amber-900 no-underline hover:bg-amber-900 hover:text-white transition duration-200 dark:border-amber-200 dark:text-amber-200">Tentang Kami</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Beranda</a> | <a href="katalog.html">Katalog</a> | <a href="detail-produk.html">Detail Produk</a> | <a href="tentang.html">Tentang</a> | <a href="kontak.html">Kontak</a></p>
+    <p>&copy; 2026 Piscok Lumer</p>
+  </footer>
+
+  <script>
+    const tombolGelap = document.getElementById('toggle-dark');
+    const htmlTag = document.documentElement;
+
+    if (localStorage.getItem('tema') === 'gelap') {
+      htmlTag.classList.add('dark');
+      tombolGelap.textContent = 'Mode terang';
+      tombolGelap.setAttribute('aria-pressed', 'true');
+    }
+
+    tombolGelap.addEventListener('click', function() {
+      const isGelap = htmlTag.classList.toggle('dark');
+      tombolGelap.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
+      tombolGelap.setAttribute('aria-pressed', isGelap);
+      localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
+    });
+
+    // Form langsung ke WhatsApp
+    document.getElementById('form-pesan').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const pesanan = document.getElementById('pesanan').value;
+      const catatan = document.getElementById('catatan').value;
+      const teks = 'Halo, saya ' + nama + ' ingin pesan ' + pesanan + (catatan ? ' Catatan: ' + catatan : '');
+      window.open('https://wa.me/6285753769175?text=' + encodeURIComponent(teks), '_blank');
+    });
+  </script>
+</body>
+</html>

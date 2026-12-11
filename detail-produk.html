@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piscok Lumer - Detail Produk</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tambahan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+</head>
+<body class="dark:bg-stone-900 dark:text-amber-50 transition-colors duration-300">
+  <a href="#konten-utama">Lewati ke konten utama</a>
+
+  <header>
+    <h1 class="text-3xl md:text-4xl font-bold">Piscok Lumer</h1>
+    <nav aria-label="Navigasi utama">
+      <ul class="flex flex-col sm:flex-row">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><a href="detail-produk.html" aria-current="page">Detail Produk</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+    <button id="toggle-dark" type="button" aria-pressed="false"
+            class="m-3 rounded-lg border-2 border-amber-200 px-3 py-1 text-sm text-amber-200 hover:bg-amber-500 hover:text-amber-950 transition">
+      Mode gelap
+    </button>
+  </header>
+
+  <main id="konten-utama">
+    <nav aria-label="Jejak halaman" class="breadcrumb text-sm mb-4">
+      <a href="index.html">Beranda</a> &rsaquo; <a href="katalog.html">Katalog</a> &rsaquo; <span id="crumb">Piscok Coklat Klasik</span>
+    </nav>
+
+    <section aria-labelledby="judul-produk" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <img id="foto" src="images/piscok_coklat.jpg" alt="Piscok coklat klasik dengan lapisan cokelat lumer" class="w-full rounded-xl shadow-lg object-cover">
+      <div>
+        <span id="badge" class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-amber-950 mb-2">Terlaris</span>
+        <h2 id="judul-produk" class="text-3xl font-bold font-serif mb-3">Piscok Coklat Klasik</h2>
+        <p id="deskripsi" class="mb-4">Pisang cokelat klasik dengan lapisan cokelat lumer.</p>
+        <p class="text-2xl font-bold mb-4" id="harga">Rp10.000</p>
+        <ul class="list-none pl-0 mb-6 space-y-1">
+          <li><strong>Isi per porsi:</strong> <span id="isi">5 pcs</span></li>
+          <li><strong>Ketersediaan:</strong> Dibuat sesuai pesanan</li>
+        </ul>
+        <div class="flex flex-wrap gap-3">
+          <a id="pesan" href="https://wa.me/6281234567890" class="btn inline-block rounded-lg bg-amber-900 px-5 py-2.5 font-bold text-white no-underline hover:bg-amber-500 hover:text-amber-950 transition duration-200">Pesan lewat WhatsApp</a>
+          <a href="katalog.html" class="btn inline-block rounded-lg border-2 border-amber-900 px-5 py-2 font-bold text-amber-900 no-underline hover:bg-amber-900 hover:text-white transition duration-200 dark:border-amber-200 dark:text-amber-200">Kembali ke Katalog</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="judul-lain" class="mt-12">
+      <h3 id="judul-lain" class="text-xl md:text-2xl font-semibold font-serif mb-4">Produk Lainnya</h3>
+      <ul id="lain" class="flex flex-wrap gap-3 list-none pl-0"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Beranda</a> | <a href="katalog.html">Katalog</a> | <a href="detail-produk.html">Detail Produk</a> | <a href="tentang.html">Tentang</a> | <a href="kontak.html">Kontak</a></p>
+    <p>&copy; 2026 Piscok Lumer</p>
+  </footer>
+
+  <script>
+    // === MODE GELAP - WAJIB PALING ATAS DI SCRIPT BAWAH ===
+    const tombolGelap = document.getElementById('toggle-dark');
+    const htmlTag = document.documentElement;
+
+    if (localStorage.getItem('tema') === 'gelap') {
+      htmlTag.classList.add('dark');
+      tombolGelap.textContent = 'Mode terang';
+      tombolGelap.setAttribute('aria-pressed', 'true');
+    }
+
+    tombolGelap.addEventListener('click', function() {
+      const isGelap = htmlTag.classList.toggle('dark');
+      tombolGelap.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
+      tombolGelap.setAttribute('aria-pressed', isGelap);
+      localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
+    });
+
+    // === DATA PRODUK ===
+    var DATA = {
+      coklat:    { nama: "Piscok Coklat Klasik", img: "piscok_coklat.jpg",    alt: "Piscok coklat klasik dengan lapisan cokelat lumer", badge: "Terlaris", harga: "Rp10.000", isi: "5 pcs", desc: "Pisang cokelat klasik dengan lapisan cokelat lumer." },
+      keju:      { nama: "Piscok Keju",         img: "piscok_keju.jpg",      alt: "Piscok dengan taburan keju parut",                 badge: "Favorit",  harga: "Rp12.000", isi: "5 pcs", desc: "Perpaduan cokelat dan keju yang gurih manis." },
+      matcha:    { nama: "Piscok Matcha",       img: "piscok_matcha.jpg",    alt: "Piscok dengan lelehan saus matcha",                badge: "",         harga: "Rp15.000", isi: "5 pcs", desc: "Isian matcha yang lembut dan wangi." },
+      strawbery: { nama: "Piscok Strawberry",    img: "piscok_strawberry.jpg",alt: "Piscok dengan saus strawbery merah muda",          badge: "",         harga: "Rp14.000", isi: "5 pcs", desc: "Saus strawbery manis dengan garis cokelat di atasnya." },
+      tiramisu:  { nama: "Piscok Tiramisu",     img: "piscok_tiramisu.jpg",  alt: "Piscok dengan saus tiramisu",                      badge: "Baru",     harga: "Rp15.000", isi: "5 pcs", desc: "Rasa tiramisu yang creamy dan manis pas." }
+    };
+
+    var id = new URLSearchParams(location.search).get('produk');
+    if (!DATA[id]) id = 'coklat';
+    var p = DATA[id];
+
+    document.title = 'Piscok Lumer - ' + p.nama;
+    document.getElementById('crumb').textContent = p.nama;
+    document.getElementById('judul-produk').textContent = p.nama;
+    document.getElementById('deskripsi').textContent = p.desc;
+    document.getElementById('harga').textContent = p.harga;
+    document.getElementById('isi').textContent = p.isi;
+    var foto = document.getElementById('foto');
+    foto.src = 'images/' + p.img;
+    foto.alt = p.alt;
+    var badge = document.getElementById('badge');
+    if (p.badge) { badge.textContent = p.badge; } else { badge.style.display = 'none'; }
+    document.getElementById('pesan').href =
+      'https://wa.me/6281234567890?text=' + encodeURIComponent('Halo, saya ingin pesan ' + p.nama);
+
+    var lain = document.getElementById('lain');
+    Object.keys(DATA).forEach(function (k) {
+      if (k === id) return;
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = 'detail-produk.html?produk=' + k;
+      a.textContent = DATA[k].nama;
+      a.className = 'btn inline-block rounded-lg border-2 border-amber-900 px-4 py-1.5 text-sm font-semibold text-amber-900 no-underline hover:bg-amber-900 hover:text-white transition dark:border-amber-200 dark:text-amber-200';
+      li.appendChild(a);
+      lain.appendChild(li);
+    });
+  </script>
+</body>
+</html>

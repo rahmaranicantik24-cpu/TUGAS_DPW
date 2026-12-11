@@ -1,0 +1,44 @@
+/* Tambahan Minggu 5: penyesuaian mode gelap (warna utama tetap dari style.css) */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark legend,
+.dark caption, .dark tbody th { color: #fde68a; }
+.dark article { background-color: #292524; }
+.dark table, .dark form { background-color: #292524; }
+.dark tbody tr:nth-child(even) { background-color: #1c1917; }
+.dark th, .dark td { border-color: #57534e; }
+.dark a:not(nav a):not(.btn) { color: #fcd34d; }    
+/* Perbaiki tombol biar teks selalu kelihatan */
+.btn, .tombol {
+  color: #ffffff !important;
+  background-color: #4a2c0a !important;
+}
+
+.btn:hover {
+  color: #fcd34d !important;
+}
+
+/* Biar "Mode gelap" juga jelas */
+#mode-gelap, button {
+  color: #4a2c0a !important;
+}
+/* Biar tombol Mode gelap selalu kelihatan */
+#toggle-dark {
+  color: #fde68a !important;
+  background-color: transparent !important;
+  border-color: #fde68a !important;
+}
+
+.dark #toggle-dark {
+  color: #fde68a !important;
+  background-color: #44403c !important;
+  border-color: #fde68a !important;
+}
+
+/* Biar header gak hitam pekat banget */
+.dark header {
+  background-color: #292524 !important;
+}
+
+/* Biar tombol Pesan Sekarang juga gak hilang */
+.dark .btn {
+  color: #fff !important;
+}
