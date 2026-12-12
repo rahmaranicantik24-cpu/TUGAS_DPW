@@ -53,7 +53,7 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 | Beranda, Katalog, Tentang | Pesan Sekarang | `kontak.html` | ✅ Berfungsi |
 | Detail Produk | Beranda dan Katalog (jejak halaman) | `index.html`, `katalog.html` | ✅ Berfungsi |
 | Detail Produk | Kembali ke Katalog | `katalog.html` | ✅ Berfungsi |
-| Detail Produk | Pesan lewat WhatsApp | `https://wa.me/6281234567890` | ✅ Berfungsi |
+| Detail Produk | Pesan lewat WhatsApp | `https://wa.me/+62 857-5376-9175` | ✅ Berfungsi |
 | Kontak | WhatsApp dan Email | `wa.me/` dan `mailto:` | ✅ Berfungsi |
 
 ### D. Gambar

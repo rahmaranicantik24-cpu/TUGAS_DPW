@@ -1,18 +1,17 @@
-document.addEventListener('DOMContentLoaded', function() {
-  const tombol = document.getElementById('toggle-dark');
-  const html = document.documentElement;
+document.addEventListener('DOMContentLoaded', function () {
+  var tombol = document.getElementById('toggle-dark');
   if (!tombol) return;
 
   if (localStorage.getItem('tema') === 'gelap') {
-    html.classList.add('dark');
-    tombol.textContent = 'Mode terang';
+    document.documentElement.classList.add('dark');
     tombol.setAttribute('aria-pressed', 'true');
+    tombol.textContent = 'Mode terang';
   }
 
-  tombol.addEventListener('click', function() {
-    const isGelap = html.classList.toggle('dark');
-    tombol.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
-    tombol.setAttribute('aria-pressed', isGelap);
-    localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
+  tombol.addEventListener('click', function () {
+    var gelap = document.documentElement.classList.toggle('dark');
+    tombol.setAttribute('aria-pressed', gelap ? 'true' : 'false');
+    tombol.textContent = gelap ? 'Mode terang' : 'Mode gelap';
+    localStorage.setItem('tema', gelap ? 'gelap' : 'terang');
   });
 });
