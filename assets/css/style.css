@@ -503,3 +503,13 @@ footer a:hover { color: #ffffff; }
     scroll-behavior: auto !important;
   }
 }
+/* Tombol hamburger */
+#tombol-menu {
+  color: #fde68a !important;
+  background: transparent;
+}
+
+/* Accordion FAQ */
+.faq-btn, .faq-jawaban {
+  color: inherit !important;
+}

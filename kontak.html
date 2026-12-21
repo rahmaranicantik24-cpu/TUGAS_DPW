@@ -14,7 +14,8 @@
 
   <header>
     <h1 class="text-3xl md:text-4xl font-bold">Piscok Lumer</h1>
-    <nav aria-label="Navigasi utama">
+    <button id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama" class="sm:hidden m-3 rounded-lg border-2 border-amber-200 px-3 py-1 text-sm text-amber-200">&#9776; Menu</button>
+    <nav id="menu-utama" aria-label="Navigasi utama" class="hidden sm:block">
       <ul class="flex flex-col sm:flex-row">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="katalog.html">Katalog</a></li>
@@ -50,13 +51,33 @@
           <p><label for="nama">Nama</label><br><input type="text" id="nama" name="nama" required minlength="3" title="Minimal 3 huruf" autocomplete="name" class="focus:ring-4 focus:ring-blue-300"></p>
           <p><label for="email">Email</label><br><input type="email" id="email" name="email" required autocomplete="email" class="focus:ring-4 focus:ring-blue-300"></p>
           <p><label for="hp">No. HP</label><br><input type="tel" id="hp" name="hp" pattern="[0-9]{10,13}" title="Isi 10 sampai 13 angka" placeholder="08xxxxxxxxxx" autocomplete="tel" class="focus:ring-4 focus:ring-blue-300"></p>
-          <p><label for="produk">Produk yang diminati</label><br><select id="produk" name="produk" required class="focus:ring-4 focus:ring-blue-300"><option value="">-- Pilih produk --</option><option>Piscok Coklat Klasik</option><option>Piscok Keju</option><option>Piscok Matcha</option><option>Piscok Strawbery</option><option>Piscok Tiramisu</option></select></p>
+          <p><label for="produk">Produk yang diminati</label><br><select id="produk" name="produk" required class="focus:ring-4 focus:ring-blue-300"><option value="">-- Pilih produk --</option><option>Piscok Coklat Klasik</option><option>Piscok Keju</option><option>Piscok Matcha</option><option>Piscok Strawberry</option><option>Piscok Tiramisu</option></select></p>
           <p><label for="pesan-form">Pesan</label><br><textarea id="pesan-form" name="pesan" rows="4" required minlength="10" class="focus:ring-4 focus:ring-blue-300"></textarea></p>
           <button type="submit" class="rounded-lg bg-amber-900 px-6 py-2 font-bold text-white hover:bg-amber-500 hover:text-amber-950 transition duration-200">Kirim</button>
         </fieldset>
       </form>
     </section>
-  </main>
+    <section aria-labelledby="judul-faq" class="mt-10">
+      <h3 id="judul-faq" class="text-xl md:text-2xl font-semibold font-serif mb-4">Pertanyaan yang Sering Ditanyakan</h3>
+      <div class="space-y-3 max-w-lg">
+        <div class="bg-white dark:bg-stone-800 rounded-xl shadow-md">
+          <button type="button" class="faq-btn flex w-full items-center justify-between p-4 text-left font-semibold" aria-expanded="false"><span>Bagaimana cara memesan?</span><span class="faq-icon">+</span></button>
+          <div class="faq-jawaban hidden px-4 pb-4"><p>Pesan lewat WhatsApp di 085753769175, atau isi form Kirim Pesan di atas.</p></div>
+        </div>
+        <div class="bg-white dark:bg-stone-800 rounded-xl shadow-md">
+          <button type="button" class="faq-btn flex w-full items-center justify-between p-4 text-left font-semibold" aria-expanded="false"><span>Jam berapa Piscok Lumer buka?</span><span class="faq-icon">+</span></button>
+          <div class="faq-jawaban hidden px-4 pb-4"><p>Setiap hari, pukul 10.00 sampai 20.00.</p></div>
+        </div>
+        <div class="bg-white dark:bg-stone-800 rounded-xl shadow-md">
+          <button type="button" class="faq-btn flex w-full items-center justify-between p-4 text-left font-semibold" aria-expanded="false"><span>Varian apa saja yang tersedia?</span><span class="faq-icon">+</span></button>
+          <div class="faq-jawaban hidden px-4 pb-4"><p>Coklat Klasik, Keju, Matcha, Strawberry, dan Tiramisu. Harga mulai Rp10.000 per 5 pcs.</p></div>
+        </div>
+        <div class="bg-white dark:bg-stone-800 rounded-xl shadow-md">
+          <button type="button" class="faq-btn flex w-full items-center justify-between p-4 text-left font-semibold" aria-expanded="false"><span>Di mana lokasinya?</span><span class="faq-icon">+</span></button>
+          <div class="faq-jawaban hidden px-4 pb-4"><p>Jl. Brigjen Katamso, Graha Semarang 2 Blok E20.</p></div>
+        </div>
+      </div>
+    </section>  </main>
 
   <footer>
     <p><a href="index.html">Beranda</a> | <a href="katalog.html">Katalog</a> | <a href="detail-produk.html">Detail Produk</a> | <a href="tentang.html">Tentang</a> | <a href="kontak.html">Kontak</a></p>

@@ -1,6 +1,6 @@
 # Piscok Lumer - Website Multi-Halaman dan Admin
 
-Website UMKM Piscok Lumer untuk tugas Minggu 6: Halaman Admin dan Perbaikan Breadcrumb Detail Produk, melanjutkan Minggu 5: Website Multi-Halaman Lengkap dengan Pola Desain Modern.
+Website UMKM Piscok Lumer untuk tugas Minggu 7: JavaScript Fundamentals, DOM Manipulation, dan Komponen Interaktif, melanjutkan Minggu 6: Halaman Admin dan Perbaikan Breadcrumb Detail Produk, dan Minggu 5: Website Multi-Halaman Lengkap dengan Pola Desain Modern.
 
 ## 1. Daftar Halaman (5 Halaman Lengkap)
 
@@ -90,7 +90,14 @@ Commit Minggu 6:
 
 Hasil `git log --oneline -3` membuktikan commit Minggu 6 tercatat sebagai commit terbaru (HEAD) dengan hash `37341c0`, di atas commit Minggu 5 `4aab12c`. Bukti gambarnya ada di file `bukti-git-log-minggu6.png`.
 
-Catatan: file `minggu ke5.zip` dan screenshot lama tidak ikut di-commit.
+Commit Minggu 7:
+
+    git commit -m "Minggu 7: JavaScript fundamentals, DOM manipulation, komponen interaktif"
+    git log -1 --oneline
+
+Hasilnya commit Minggu 7 tercatat sebagai commit terbaru (HEAD) dengan hash `3b340e2`. Bukti gambarnya ada di file `bukti-git-log-minggu7.png`.
+
+Catatan: file `minggu ke5.zip`, `minggu6.zip`, dan screenshot lama tidak ikut di-commit.
 
 ## 7. Halaman Admin
 Folder `admin` berisi 5 halaman:
@@ -105,3 +112,10 @@ Catatan admin:
 - Form tambah dan edit masih statis (HTML saja, belum terhubung database), sehingga data yang disimpan belum menambah tabel secara permanen.
 - Tombol Hapus menampilkan pop-up konfirmasi. Form kosong ditolak oleh validasi required.
 - Link audit admin manual: Login ke Dashboard, sidebar Produk dan Tambah Produk, Edit, Batal, Lihat ke detail pembeli, Hapus, Simpan, Lihat Website, Keluar, dan Kembali ke Beranda, semua berfungsi.
+
+## 8. Minggu 7: JavaScript
+
+1. **Menghubungkan `main.js` ke seluruh halaman:** File `assets/js/main.js` terhubung ke 10 halaman, yaitu 5 halaman utama dan 5 halaman admin. Halaman utama memakai path `assets/js/main.js`, sedangkan halaman di folder `admin` memakai path `../assets/js/main.js` karena letaknya satu folder lebih dalam.
+2. **Modal konfirmasi hapus:** Pada `admin/produk.html`, tombol Hapus menampilkan modal konfirmasi sebelum produk dihapus, sehingga tidak terhapus karena salah klik.
+3. **Accordion FAQ:** Pada `kontak.html` terdapat accordion FAQ berisi 4 pertanyaan yang dapat dibuka dan ditutup dengan klik.
+4. **Review menyeluruh:** Seluruh 10 halaman dicek ulang satu per satu di browser, termasuk navigasi, mode gelap, modal, dan accordion. Semua berfungsi.

@@ -78,3 +78,13 @@ document.querySelectorAll('.faq-btn').forEach(function (btn) {
     }
   });
 });
+// --- 4. MENU HAMBURGER (HP) ---
+const tombolMenu = document.getElementById('tombol-menu');
+const menuUtama = document.getElementById('menu-utama');
+
+if (tombolMenu && menuUtama) {
+  tombolMenu.addEventListener('click', function () {
+    const terbuka = menuUtama.classList.toggle('hidden') === false;
+    tombolMenu.setAttribute('aria-expanded', terbuka);
+  });
+}

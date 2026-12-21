@@ -14,7 +14,8 @@
 
   <header>
     <h1 class="text-3xl md:text-4xl font-bold">Piscok Lumer</h1>
-    <nav aria-label="Navigasi utama">
+    <button id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama" class="sm:hidden m-3 rounded-lg border-2 border-amber-200 px-3 py-1 text-sm text-amber-200">&#9776; Menu</button>
+    <nav id="menu-utama" aria-label="Navigasi utama" class="hidden sm:block">
       <ul class="flex flex-col sm:flex-row">
         <li><a href="index.html" aria-current="page">Beranda</a></li>
         <li><a href="katalog.html">Katalog</a></li>

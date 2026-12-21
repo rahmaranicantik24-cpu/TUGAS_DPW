@@ -13,7 +13,7 @@
       <p class="text-amber-200 text-sm mb-8">Panel Admin</p>
       <nav class="space-y-2">
         <a href="dashboard.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
-        <a href="produk.html" class="block bg-amber-700 rounded-lg px-3 py-2 font-semibold">Produk</a>
+        <a href="produk.html" aria-current="page" class="block bg-amber-700 rounded-lg px-3 py-2 font-semibold">Produk</a>
         <a href="tambah-produk.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Tambah Produk</a>
         <a href="../index.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Lihat Website</a>
         <a href="login.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
@@ -45,7 +45,7 @@
             <td class="px-4 py-3 space-x-1">
               <a href="../detail-produk.html?produk=coklat" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
               <a href="edit-produk.html?produk=coklat" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
-              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+              <button type="button" data-nama="Piscok Coklat Klasik" class="btn-hapus bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
             </td>
           </tr>
           <tr class="border-t">
@@ -56,7 +56,7 @@
             <td class="px-4 py-3 space-x-1">
               <a href="../detail-produk.html?produk=keju" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
               <a href="edit-produk.html?produk=keju" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
-              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+              <button type="button" data-nama="Piscok Keju" class="btn-hapus bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
             </td>
           </tr>
           <tr class="border-t">
@@ -67,7 +67,7 @@
             <td class="px-4 py-3 space-x-1">
               <a href="../detail-produk.html?produk=matcha" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
               <a href="edit-produk.html?produk=matcha" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
-              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+              <button type="button" data-nama="Piscok Matcha" class="btn-hapus bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
             </td>
           </tr>
           <tr class="border-t">
@@ -78,7 +78,7 @@
             <td class="px-4 py-3 space-x-1">
               <a href="../detail-produk.html?produk=strawbery" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
               <a href="edit-produk.html?produk=strawbery" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
-              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+              <button type="button" data-nama="Piscok Strawberry" class="btn-hapus bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
             </td>
           </tr>
           <tr class="border-t">
@@ -89,7 +89,7 @@
             <td class="px-4 py-3 space-x-1">
               <a href="../detail-produk.html?produk=tiramisu" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
               <a href="edit-produk.html?produk=tiramisu" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
-              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+              <button type="button" data-nama="Piscok Tiramisu" class="btn-hapus bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
             </td>
           </tr>
         </tbody>
@@ -97,6 +97,15 @@
       <p class="text-sm text-gray-500 mt-4">Harga per 5 pcs. Status Nonaktif artinya produk sementara tidak ditampilkan untuk dipesan.</p>
     </main>
   </div>
-  <script src="../assets/js/main.js"></script>
+  <div id="modal-hapus" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="judul-modal-hapus" class="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl">
+      <h2 id="judul-modal-hapus" class="text-lg font-bold text-gray-900">Hapus produk?</h2>
+      <p class="mt-2 text-sm text-gray-600"><span id="nama-produk-hapus">Produk ini</span> akan dihapus dari daftar produk.</p>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="btn-batal-hapus" type="button" class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700">Batal</button>
+        <button id="btn-ya-hapus" type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>  <script src="../assets/js/main.js"></script>
 </body>
 </html>
