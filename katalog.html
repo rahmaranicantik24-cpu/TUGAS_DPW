@@ -113,22 +113,6 @@
     <p>&copy; 2026 Piscok Lumer</p>
   </footer>
 
-  <script>
-    const tombolGelap = document.getElementById('toggle-dark');
-    const htmlTag = document.documentElement;
-
-    if (localStorage.getItem('tema') === 'gelap') {
-      htmlTag.classList.add('dark');
-      tombolGelap.textContent = 'Mode terang';
-      tombolGelap.setAttribute('aria-pressed', 'true');
-    }
-
-    tombolGelap.addEventListener('click', function() {
-      const isGelap = htmlTag.classList.toggle('dark');
-      tombolGelap.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
-      tombolGelap.setAttribute('aria-pressed', isGelap);
-      localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
-    });
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

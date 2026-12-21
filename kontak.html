@@ -8,26 +8,6 @@
   <link rel="stylesheet" href="assets/css/tambahan.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' }</script>
-  <script>
-    // SATU SCRIPT AJA BUAT SEMUA - langsung jalan + netap
-    if (localStorage.getItem('tema') === 'gelap') {
-      document.documentElement.classList.add('dark');
-    }
-    document.addEventListener('DOMContentLoaded', function () {
-      var tombol = document.getElementById('toggle-dark');
-      if (!tombol) return;
-      if (localStorage.getItem('tema') === 'gelap') {
-        tombol.textContent = 'Mode terang';
-        tombol.setAttribute('aria-pressed', 'true');
-      }
-      tombol.addEventListener('click', function () {
-        var gelap = document.documentElement.classList.toggle('dark');
-        tombol.textContent = gelap ? 'Mode terang' : 'Mode gelap';
-        tombol.setAttribute('aria-pressed', gelap ? 'true' : 'false');
-        localStorage.setItem('tema', gelap ? 'gelap' : 'terang');
-      });
-    });
-  </script>
 </head>
 <body class="dark:bg-stone-900 dark:text-amber-50 transition-colors duration-300">
   <a href="#konten-utama">Lewati ke konten utama</a>
@@ -82,5 +62,6 @@
     <p><a href="index.html">Beranda</a> | <a href="katalog.html">Katalog</a> | <a href="detail-produk.html">Detail Produk</a> | <a href="tentang.html">Tentang</a> | <a href="kontak.html">Kontak</a></p>
     <p>&copy; 2026 Piscok Lumer</p>
   </footer>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

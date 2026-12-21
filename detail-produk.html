@@ -63,62 +63,6 @@
     <p>&copy; 2026 Piscok Lumer</p>
   </footer>
 
-  <script>
-    // === MODE GELAP - WAJIB PALING ATAS DI SCRIPT BAWAH ===
-    const tombolGelap = document.getElementById('toggle-dark');
-    const htmlTag = document.documentElement;
-
-    if (localStorage.getItem('tema') === 'gelap') {
-      htmlTag.classList.add('dark');
-      tombolGelap.textContent = 'Mode terang';
-      tombolGelap.setAttribute('aria-pressed', 'true');
-    }
-
-    tombolGelap.addEventListener('click', function() {
-      const isGelap = htmlTag.classList.toggle('dark');
-      tombolGelap.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
-      tombolGelap.setAttribute('aria-pressed', isGelap);
-      localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
-    });
-
-    // === DATA PRODUK ===
-    var DATA = {
-      coklat:    { nama: "Piscok Coklat Klasik", img: "piscok_coklat.jpg",    alt: "Piscok coklat klasik dengan lapisan cokelat lumer", badge: "Terlaris", harga: "Rp10.000", isi: "5 pcs", desc: "Pisang cokelat klasik dengan lapisan cokelat lumer." },
-      keju:      { nama: "Piscok Keju",         img: "piscok_keju.jpg",      alt: "Piscok dengan taburan keju parut",                 badge: "Favorit",  harga: "Rp12.000", isi: "5 pcs", desc: "Perpaduan cokelat dan keju yang gurih manis." },
-      matcha:    { nama: "Piscok Matcha",       img: "piscok_matcha.jpg",    alt: "Piscok dengan lelehan saus matcha",                badge: "",         harga: "Rp15.000", isi: "5 pcs", desc: "Isian matcha yang lembut dan wangi." },
-      strawbery: { nama: "Piscok Strawberry",    img: "piscok_strawberry.jpg",alt: "Piscok dengan saus strawbery merah muda",          badge: "",         harga: "Rp14.000", isi: "5 pcs", desc: "Saus strawbery manis dengan garis cokelat di atasnya." },
-      tiramisu:  { nama: "Piscok Tiramisu",     img: "piscok_tiramisu.jpg",  alt: "Piscok dengan saus tiramisu",                      badge: "Baru",     harga: "Rp15.000", isi: "5 pcs", desc: "Rasa tiramisu yang creamy dan manis pas." }
-    };
-
-    var id = new URLSearchParams(location.search).get('produk');
-    if (!DATA[id]) id = 'coklat';
-    var p = DATA[id];
-
-    document.title = 'Piscok Lumer - ' + p.nama;
-    document.getElementById('crumb').textContent = p.nama;
-    document.getElementById('judul-produk').textContent = p.nama;
-    document.getElementById('deskripsi').textContent = p.desc;
-    document.getElementById('harga').textContent = p.harga;
-    document.getElementById('isi').textContent = p.isi;
-    var foto = document.getElementById('foto');
-    foto.src = 'images/' + p.img;
-    foto.alt = p.alt;
-    var badge = document.getElementById('badge');
-    if (p.badge) { badge.textContent = p.badge; } else { badge.style.display = 'none'; }
-    document.getElementById('pesan').href =
-      'https://wa.me/6285753769175?text=' + encodeURIComponent('Halo, saya ingin pesan ' + p.nama);
-
-    var lain = document.getElementById('lain');
-    Object.keys(DATA).forEach(function (k) {
-      if (k === id) return;
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = 'detail-produk.html?produk=' + k;
-      a.textContent = DATA[k].nama;
-      a.className = 'btn inline-block rounded-lg border-2 border-amber-900 px-4 py-1.5 text-sm font-semibold text-amber-900 no-underline hover:bg-amber-900 hover:text-white transition dark:border-amber-200 dark:text-amber-200';
-      li.appendChild(a);
-      lain.appendChild(li);
-    });
-  </script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

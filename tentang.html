@@ -63,20 +63,6 @@
   </footer>
 
   <!-- SCRIPT PUNYAMU, AKU IKUTIN PERSIS -->
-  <script>
-    const tombol = document.getElementById('toggle-dark');
-    const html = document.documentElement;
-    if (localStorage.getItem('tema') === 'gelap') {
-      html.classList.add('dark');
-      tombol.textContent = 'Mode terang';
-      tombol.setAttribute('aria-pressed', 'true');
-    }
-    tombol.addEventListener('click', function() {
-      const isGelap = html.classList.toggle('dark');
-      tombol.textContent = isGelap ? 'Mode terang' : 'Mode gelap';
-      tombol.setAttribute('aria-pressed', isGelap);
-      localStorage.setItem('tema', isGelap ? 'gelap' : 'terang');
-    });
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
