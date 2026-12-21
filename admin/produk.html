@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Produk - Admin Piscok Lumer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 text-gray-800">
+  <div class="flex min-h-screen">
+    <aside class="w-64 bg-amber-800 text-white p-6 hidden md:block">
+      <h1 class="text-xl font-bold mb-1">Piscok Lumer</h1>
+      <p class="text-amber-200 text-sm mb-8">Panel Admin</p>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
+        <a href="produk.html" class="block bg-amber-700 rounded-lg px-3 py-2 font-semibold">Produk</a>
+        <a href="tambah-produk.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Tambah Produk</a>
+        <a href="../index.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Lihat Website</a>
+        <a href="login.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 overflow-x-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Kelola Produk</h2>
+        <a href="tambah-produk.html" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-4 py-2 rounded-lg">+ Tambah Produk</a>
+      </div>
+
+      <table class="w-full bg-white rounded-2xl shadow overflow-hidden text-left">
+        <thead class="bg-amber-100">
+          <tr>
+            <th class="px-4 py-3">No</th>
+            <th class="px-4 py-3">Produk</th>
+            <th class="px-4 py-3">Harga</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t">
+            <td class="px-4 py-3">1</td>
+            <td class="px-4 py-3 font-medium">Piscok Coklat Klasik</td>
+            <td class="px-4 py-3">Rp10.000</td>
+            <td class="px-4 py-3"><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full">Aktif</span></td>
+            <td class="px-4 py-3 space-x-1">
+              <a href="../detail-produk.html?produk=coklat" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
+              <a href="edit-produk.html?produk=coklat" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
+              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+            </td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-3">2</td>
+            <td class="px-4 py-3 font-medium">Piscok Keju</td>
+            <td class="px-4 py-3">Rp12.000</td>
+            <td class="px-4 py-3"><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full">Aktif</span></td>
+            <td class="px-4 py-3 space-x-1">
+              <a href="../detail-produk.html?produk=keju" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
+              <a href="edit-produk.html?produk=keju" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
+              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+            </td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-3">3</td>
+            <td class="px-4 py-3 font-medium">Piscok Matcha</td>
+            <td class="px-4 py-3">Rp13.000</td>
+            <td class="px-4 py-3"><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full">Aktif</span></td>
+            <td class="px-4 py-3 space-x-1">
+              <a href="../detail-produk.html?produk=matcha" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
+              <a href="edit-produk.html?produk=matcha" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
+              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+            </td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-3">4</td>
+            <td class="px-4 py-3 font-medium">Piscok Strawberry</td>
+            <td class="px-4 py-3">Rp13.000</td>
+            <td class="px-4 py-3"><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full">Aktif</span></td>
+            <td class="px-4 py-3 space-x-1">
+              <a href="../detail-produk.html?produk=strawbery" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
+              <a href="edit-produk.html?produk=strawbery" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
+              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+            </td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-3">5</td>
+            <td class="px-4 py-3 font-medium">Piscok Tiramisu</td>
+            <td class="px-4 py-3">Rp15.000</td>
+            <td class="px-4 py-3"><span class="bg-gray-200 text-gray-600 text-xs font-semibold px-2 py-1 rounded-full">Nonaktif</span></td>
+            <td class="px-4 py-3 space-x-1">
+              <a href="../detail-produk.html?produk=tiramisu" class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">Lihat</a>
+              <a href="edit-produk.html?produk=tiramisu" class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-1 rounded">Edit</a>
+              <button onclick="return confirm('Hapus produk ini?')" class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">Hapus</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-gray-500 mt-4">Harga per 5 pcs. Status Nonaktif artinya produk sementara tidak ditampilkan untuk dipesan.</p>
+    </main>
+  </div>
+</body>
+</html>

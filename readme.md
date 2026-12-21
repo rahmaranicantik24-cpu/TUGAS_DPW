@@ -40,7 +40,7 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 | Lihat detail - Piscok Coklat Klasik | `detail-produk.html?produk=coklat` | ✅ Berfungsi, data muncul sesuai |
 | Lihat detail - Piscok Keju | `detail-produk.html?produk=keju` | ✅ Berfungsi, data muncul sesuai |
 | Lihat detail - Piscok Matcha | `detail-produk.html?produk=matcha` | ✅ Berfungsi, data muncul sesuai |
-| Lihat detail - Piscok Strawbery | `detail-produk.html?produk=strawbery` | ✅ Berfungsi, data muncul sesuai |
+| Lihat detail - Piscok Strawberry | `detail-produk.html?produk=strawbery` | ✅ Berfungsi, data muncul sesuai |
 | Lihat detail - Piscok Tiramisu | `detail-produk.html?produk=tiramisu` | ✅ Berfungsi, data muncul sesuai |
 | Produk Lainnya (di Detail Produk) | `detail-produk.html?produk=...` | ✅ Berfungsi |
 
@@ -80,6 +80,24 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 
 ## 6. Commit
 
-```bash
-git add .
-git commit -m "Minggu 5: Website multi-halaman lengkap dengan pola desain modern"
+Perintah yang dijalankan:
+
+    git add .
+    git commit -m "Minggu 5: Website multi-halaman lengkap dengan pola desain modern"
+    git log --oneline
+
+Hasil `git log --oneline` membuktikan commit Minggu 5 sudah tercatat sebagai commit terbaru (HEAD), dengan hash `4aab12c`. Bukti gambarnya ada di file `bukti-git-log-minggu5.png`.
+
+## 7. Halaman Admin
+Folder `admin` berisi 5 halaman:
+- `admin/login.html` - Login admin, email dan password dapat diisi apa saja karena masih statis
+- `admin/dashboard.html` - Ringkasan Total Produk 5, Produk Aktif 4, Produk Nonaktif 1
+- `admin/produk.html` - Tabel kelola produk dengan badge status dan tombol Lihat, Edit, Hapus
+- `admin/tambah-produk.html` - Form tambah produk
+- `admin/edit-produk.html` - Form edit produk yang sudah terisi data
+
+Catatan admin:
+- Piscok Tiramisu berstatus Nonaktif (badge abu-abu) karena stok bahan sementara habis. Empat produk lain berstatus Aktif (badge hijau).
+- Form tambah dan edit masih statis (HTML saja, belum terhubung database), sehingga data yang disimpan belum menambah tabel secara permanen.
+- Tombol Hapus menampilkan pop-up konfirmasi. Form kosong ditolak oleh validasi required.
+- Link audit admin manual: Login ke Dashboard, sidebar Produk dan Tambah Produk, Edit, Batal, Lihat ke detail pembeli, Hapus, Simpan, Lihat Website, Keluar, dan Kembali ke Beranda, semua berfungsi.

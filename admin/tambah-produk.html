@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Produk - Admin Piscok Lumer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 text-gray-800">
+  <div class="flex min-h-screen">
+    <aside class="w-64 bg-amber-800 text-white p-6 hidden md:block">
+      <h1 class="text-xl font-bold mb-1">Piscok Lumer</h1>
+      <p class="text-amber-200 text-sm mb-8">Panel Admin</p>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
+        <a href="produk.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Produk</a>
+        <a href="tambah-produk.html" class="block bg-amber-700 rounded-lg px-3 py-2 font-semibold">Tambah Produk</a>
+        <a href="../index.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Lihat Website</a>
+        <a href="login.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10">
+      <h2 class="text-2xl font-bold mb-6">Tambah Produk</h2>
+
+      <form action="produk.html" method="get" class="bg-white rounded-2xl shadow p-6 max-w-2xl space-y-4">
+        <div>
+          <label for="nama" class="block text-sm font-medium mb-1">Nama Produk</label>
+          <input id="nama" name="nama" type="text" required placeholder="Contoh: Piscok Coklat Klasik" class="w-full border rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label for="harga" class="block text-sm font-medium mb-1">Harga (per 5 pcs)</label>
+          <input id="harga" name="harga" type="number" required min="0" placeholder="10000" class="w-full border rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label for="deskripsi" class="block text-sm font-medium mb-1">Deskripsi</label>
+          <textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Deskripsi singkat produk" class="w-full border rounded-lg px-3 py-2"></textarea>
+        </div>
+        <div>
+          <label for="gambar" class="block text-sm font-medium mb-1">Gambar Produk</label>
+          <input id="gambar" name="gambar" type="file" accept="image/*" class="w-full border rounded-lg px-3 py-2">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="status" class="block text-sm font-medium mb-1">Status</label>
+            <select id="status" name="status" class="w-full border rounded-lg px-3 py-2">
+              <option value="aktif" selected>Aktif</option>
+              <option value="nonaktif">Nonaktif</option>
+            </select>
+          </div>
+          <div>
+            <label for="badge" class="block text-sm font-medium mb-1">Badge</label>
+            <select id="badge" name="badge" class="w-full border rounded-lg px-3 py-2">
+              <option value="">Tanpa badge</option>
+              <option value="terlaris">Terlaris</option>
+              <option value="favorit">Favorit</option>
+              <option value="baru">Baru</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-5 py-2 rounded-lg">Simpan Produk</button>
+          <a href="produk.html" class="bg-white border border-gray-300 font-semibold px-5 py-2 rounded-lg">Batal</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

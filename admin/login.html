@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin - Piscok Lumer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 min-h-screen flex items-center justify-center p-4">
+  <main class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
+    <h1 class="text-2xl font-bold text-center text-amber-800">Piscok Lumer</h1>
+    <p class="text-center text-gray-500 mt-1 mb-6">Login Admin</p>
+    <form action="dashboard.html" method="get" class="space-y-4">
+      <div>
+        <label for="email" class="block text-sm font-medium mb-1">Email</label>
+        <input id="email" name="email" type="email" required placeholder="admin@piscoklumer.id" class="w-full border rounded-lg px-3 py-2">
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium mb-1">Password</label>
+        <input id="password" name="password" type="password" required placeholder="••••••••" class="w-full border rounded-lg px-3 py-2">
+      </div>
+      <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 rounded-lg">Masuk</button>
+    </form>
+    <a href="../index.html" class="block text-center text-sm text-amber-700 mt-6 hover:underline">← Kembali ke Beranda</a>
+  </main>
+</body>
+</html>

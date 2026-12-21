@@ -42,3 +42,14 @@
 .dark .btn {
   color: #fff !important;
 }
+/* Perbaikan breadcrumb detail produk */
+.breadcrumb {
+  background-color: transparent;
+}
+.breadcrumb a {
+  display: inline;
+  padding: 0;
+  color: var(--color-accent);
+  font-weight: 400;
+  border-bottom: none;
+}
