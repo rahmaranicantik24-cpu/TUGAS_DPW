@@ -53,7 +53,7 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 | Beranda, Katalog, Tentang | Pesan Sekarang | `kontak.html` | ✅ Berfungsi |
 | Detail Produk | Beranda dan Katalog (jejak halaman) | `index.html`, `katalog.html` | ✅ Berfungsi |
 | Detail Produk | Kembali ke Katalog | `katalog.html` | ✅ Berfungsi |
-| Detail Produk | Pesan lewat WhatsApp | `https://wa.me/+62 857-5376-9175` | ✅ Berfungsi |
+| Detail Produk | Pesan lewat WhatsApp | `https://wa.me/6285753769175` | ✅ Berfungsi |
 | Kontak | WhatsApp dan Email | `wa.me/` dan `mailto:` | ✅ Berfungsi |
 
 ### D. Gambar
@@ -72,30 +72,14 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 3. **Paragraf CTA:** Posisinya miring ke kiri, diperbaiki dengan `mx-auto` agar rata di tengah.
 4. **Mode Gelap:** Tombol sempat tidak bisa diklik. Diperbaiki dengan memastikan `assets/js/main.js` terpasang dengan benar, sehingga class `dark` menempel pada `<html>` sesuai konfigurasi Tailwind `darkMode: 'class'`.
 
-## 5. Catatan
-
-- Form Kontak di `kontak.html` masih berupa form tampilan (belum terhubung ke server atau WhatsApp).
-- Nomor WhatsApp, email, dan alamat adalah contoh dan perlu diganti dengan data usaha yang sebenarnya.
-
-## 6. Cara Menjalankan
+## 5. Cara Menjalankan
 
 1. Buka folder proyek di VS Code.
 2. Klik kanan `index.html`, lalu pilih Open with Live Server, atau buka filenya langsung di browser.
 3. Perlu koneksi internet karena Tailwind CSS dimuat lewat CDN.
 
-## 7. Commit
+## 6. Commit
 
 ```bash
 git add .
 git commit -m "Minggu 5: Website multi-halaman lengkap dengan pola desain modern"
-```
-
-Hasil `git log --oneline`:
-
-```
-cdd3cbc (HEAD -> master) Ubah nama file jadi huruf kecil
-0a4cdaa Kembalikan nama file jadi Index.html dan Katalog.html
-54e1e2d Minggu 5: Website multi-halaman lengkap dengan pola desain modern
-b0f5fc8 Minggu 4: Responsive layout + styling lengkap dengan Tailwind CSS
-6cfa6e2 Minggu 2: HTML5 semantic markup, forms, dan accessibility - Beranda & Katalog lengkap
-```
