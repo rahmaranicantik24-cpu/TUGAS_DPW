@@ -1,6 +1,6 @@
-# Piscok Lumer - Website Multi-Halaman
+# Piscok Lumer - Website Multi-Halaman dan Admin
 
-Website UMKM Piscok Lumer untuk tugas Minggu 5: Website Multi-Halaman Lengkap dengan Pola Desain Modern.
+Website UMKM Piscok Lumer untuk tugas Minggu 6: Halaman Admin dan Perbaikan Breadcrumb Detail Produk, melanjutkan Minggu 5: Website Multi-Halaman Lengkap dengan Pola Desain Modern.
 
 ## 1. Daftar Halaman (5 Halaman Lengkap)
 
@@ -71,22 +71,26 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 2. **Tombol "Pesan Sekarang":** Tulisannya tidak terbaca karena warnanya bentrok dengan class `.btn` pada `style.css`. Diperbaiki dengan penyesuaian CSS pada `assets/css/tambahan.css`.
 3. **Paragraf CTA:** Posisinya miring ke kiri, diperbaiki dengan `mx-auto` agar rata di tengah.
 4. **Mode Gelap:** Tombol sempat tidak bisa diklik. Diperbaiki dengan memastikan `assets/js/main.js` terpasang dengan benar, sehingga class `dark` menempel pada `<html>` sesuai konfigurasi Tailwind `darkMode: 'class'`.
+5. **Breadcrumb Detail Produk:** Jejak halaman Beranda > Katalog tampil sebagai kotak coklat besar karena ikut terkena aturan `nav` dan `nav a` (`display: block` dengan padding besar) yang seharusnya hanya untuk menu atas. Diperbaiki dengan aturan khusus `.breadcrumb` dan `.breadcrumb a` (`display: inline`, `padding: 0`, background transparan) pada `assets/css/tambahan.css`, tanpa mengubah menu atas.
 
 ## 5. Cara Menjalankan
 
 1. Buka folder proyek di VS Code.
 2. Klik kanan `index.html`, lalu pilih Open with Live Server, atau buka filenya langsung di browser.
 3. Perlu koneksi internet karena Tailwind CSS dimuat lewat CDN.
+4. Halaman admin dibuka dari `admin/login.html`.
 
 ## 6. Commit
 
-Perintah yang dijalankan:
+Commit Minggu 6:
 
-    git add .
-    git commit -m "Minggu 5: Website multi-halaman lengkap dengan pola desain modern"
-    git log --oneline
+    git add admin assets/css/tambahan.css readme.md
+    git commit -m "Minggu 6: Halaman admin dan perbaikan breadcrumb detail produk"
+    git log --oneline -3
 
-Hasil `git log --oneline` membuktikan commit Minggu 5 sudah tercatat sebagai commit terbaru (HEAD), dengan hash `4aab12c`. Bukti gambarnya ada di file `bukti-git-log-minggu5.png`.
+Hasil `git log --oneline -3` membuktikan commit Minggu 6 tercatat sebagai commit terbaru (HEAD) dengan hash `37341c0`, di atas commit Minggu 5 `4aab12c`. Bukti gambarnya ada di file `bukti-git-log-minggu6.png`.
+
+Catatan: file `minggu ke5.zip` dan screenshot lama tidak ikut di-commit.
 
 ## 7. Halaman Admin
 Folder `admin` berisi 5 halaman:
