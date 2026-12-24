@@ -53,3 +53,17 @@
   font-weight: 400;
   border-bottom: none;
 }
+.tab-btn {
+  border: 2px solid #92400e;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+}
+.tab-btn.aktif {
+  background: #92400e;
+  color: #ffffff;
+}
+.dark .tab-btn { border-color: #fde68a; }
+.dark .tab-btn.aktif { background: #fde68a; color: #451a03; }

@@ -35,6 +35,10 @@
 
     <section aria-labelledby="judul-produk">
       <h3 id="judul-produk" class="text-xl md:text-2xl font-semibold font-serif mb-4">Daftar Produk</h3>
+      <label for="cari-produk" class="block font-semibold mb-2">Cari produk</label>
+<input id="cari-produk" type="search" placeholder="Ketik nama rasa, misalnya keju"
+       class="w-full sm:w-80 rounded-lg border-2 border-amber-700 px-3 py-2 mb-6 text-stone-900">
+<p id="hasil-cari" class="mb-4" aria-live="polite"></p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <article id="coklat" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
           <span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-amber-950 mb-2">Terlaris</span>

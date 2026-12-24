@@ -52,6 +52,23 @@
         </div>
       </div>
     </section>
+    <section aria-labelledby="judul-info-produk" class="mt-12">
+  <h3 id="judul-info-produk" class="text-xl md:text-2xl font-semibold font-serif mb-4">Info Produk</h3>
+  <div role="tablist" aria-label="Info produk" class="flex flex-wrap gap-2 mb-4">
+    <button type="button" role="tab" class="tab-btn aktif" data-tab="panel-deskripsi" aria-selected="true">Deskripsi</button>
+    <button type="button" role="tab" class="tab-btn" data-tab="panel-bahan" aria-selected="false">Bahan</button>
+    <button type="button" role="tab" class="tab-btn" data-tab="panel-simpan" aria-selected="false">Cara Penyimpanan</button>
+  </div>
+  <div id="panel-deskripsi" role="tabpanel" class="tab-panel">
+    <p>Piscok dibuat segar setiap ada pesanan, digoreng sampai kulitnya renyah dan isiannya lumer.</p>
+  </div>
+  <div id="panel-bahan" role="tabpanel" class="tab-panel" hidden>
+    <p>Pisang pilihan, kulit lumpia, cokelat, dan bahan tambahan sesuai varian rasa.</p>
+  </div>
+  <div id="panel-simpan" role="tabpanel" class="tab-panel" hidden>
+    <p>Paling enak dimakan selagi hangat. Kalau belum habis, simpan di wadah tertutup dan panaskan sebentar sebelum dimakan.</p>
+  </div>
+</section>
 
     <section aria-labelledby="judul-lain" class="mt-12">
       <h3 id="judul-lain" class="text-xl md:text-2xl font-semibold font-serif mb-4">Produk Lainnya</h3>

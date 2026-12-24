@@ -513,3 +513,57 @@ footer a:hover { color: #ffffff; }
 .faq-btn, .faq-jawaban {
   color: inherit !important;
 }
+/* 16. MODE GELAP */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark legend,
+.dark caption, .dark tbody th { color: #fde68a; }
+.dark article { background-color: #292524; }
+.dark table, .dark form { background-color: #292524; }
+.dark tbody tr:nth-child(even) { background-color: #1c1917; }
+.dark th, .dark td { border-color: #57534e; }
+.dark a:not(nav a):not(.btn) { color: #fcd34d; }
+.dark header { background-color: #292524 !important; }
+.dark .btn { color: #fff !important; }
+
+.btn, .tombol {
+  color: #ffffff !important;
+  background-color: #4a2c0a !important;
+}
+.btn:hover { color: #fcd34d !important; }
+
+#toggle-dark {
+  color: #fde68a !important;
+  background-color: transparent !important;
+  border-color: #fde68a !important;
+}
+.dark #toggle-dark {
+  color: #fde68a !important;
+  background-color: #44403c !important;
+  border-color: #fde68a !important;
+}
+
+/* 17. BREADCRUMB DETAIL PRODUK */
+.breadcrumb { background-color: transparent; }
+.breadcrumb a {
+  display: inline;
+  padding: 0;
+  color: var(--color-accent);
+  font-weight: 400;
+  border-bottom: none;
+}
+
+/* 18. TAB INFO PRODUK */
+.tab-btn {
+  border: 2px solid #92400e;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: #92400e;
+}
+.tab-btn.aktif {
+  background: #92400e;
+  color: #ffffff !important;
+}
+.dark .tab-btn { border-color: #fde68a; color: #fde68a; }
+.dark .tab-btn.aktif { background: #fde68a; color: #451a03 !important; }
