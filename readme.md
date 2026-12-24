@@ -119,3 +119,16 @@ Catatan admin:
 2. **Modal konfirmasi hapus:** Pada `admin/produk.html`, tombol Hapus menampilkan modal konfirmasi sebelum produk dihapus, sehingga tidak terhapus karena salah klik.
 3. **Accordion FAQ:** Pada `kontak.html` terdapat accordion FAQ berisi 4 pertanyaan yang dapat dibuka dan ditutup dengan klik.
 4. **Review menyeluruh:** Seluruh 10 halaman dicek ulang satu per satu di browser, termasuk navigasi, mode gelap, modal, dan accordion. Semua berfungsi.
+
+
+## 9. Minggu 9: JavaScript Lanjutan - Komponen Interaktif & Integrasi Proyek
+
+1. **Komponen interaktif terintegrasi di 10 halaman:** Modal konfirmasi hapus (`admin/produk.html`), tab info produk (`detail-produk.html`), accordion FAQ eksklusif (`kontak.html`, hanya satu jawaban terbuka dalam satu waktu), menu hamburger untuk tampilan HP, dan mode gelap yang tersimpan di `localStorage`, semuanya berfungsi konsisten di 5 halaman publik dan 5 halaman admin.
+2. **Refactor function reusable:** Kode mode gelap yang sebelumnya ditulis berulang untuk memperbarui teks tombol "Mode gelap / Mode terang" di dua tempat kini dijadikan satu function `perbaruiTeksGelap()` di `assets/js/main.js`, lalu dipanggil saat halaman dimuat dan saat tombol diklik. Function reusable lain yang sudah ada: `tutupModalHapus()`, `initTab()`, `initValidasiForm()`, `initPencarianProduk()`, dan `initDetailProduk()`.
+3. **Audit Console:** Seluruh 10 halaman dibuka satu per satu dan dicek lewat DevTools Console (F12). Hasilnya semua halaman bebas error.
+4. **Commit Minggu 9:**
+
+    git add .
+    git commit -m "Minggu 9: JavaScript lanjutan - komponen interaktif dan integrasi proyek"
+
+    Commit tercatat sebagai HEAD dengan hash `3cd6b1b`.
