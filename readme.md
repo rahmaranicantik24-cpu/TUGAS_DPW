@@ -1,6 +1,6 @@
 # Piscok Lumer - Website Multi-Halaman dan Admin
 
-Website UMKM Piscok Lumer untuk tugas Minggu 7: JavaScript Fundamentals, DOM Manipulation, dan Komponen Interaktif, melanjutkan Minggu 6: Halaman Admin dan Perbaikan Breadcrumb Detail Produk, dan Minggu 5: Website Multi-Halaman Lengkap dengan Pola Desain Modern.
+Website UMKM Piscok Lumer untuk tugas Minggu 10: Array of Objects, Fetch API, dan Katalog Dinamis, melanjutkan Minggu 9: JavaScript Lanjutan - Komponen Interaktif dan Integrasi Proyek, Minggu 7: JavaScript Fundamentals, DOM Manipulation, dan Komponen Interaktif, Minggu 6: Halaman Admin dan Perbaikan Breadcrumb Detail Produk, dan Minggu 5: Website Multi-Halaman Lengkap dengan Pola Desain Modern.
 
 ## 1. Daftar Halaman (5 Halaman Lengkap)
 
@@ -27,7 +27,7 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 
 ### A. Link Navigasi dan Footer (di semua halaman)
 | Link | Tujuan | Status |
-| :--- | :--- | :--- |
+| :--- | :--- |
 | Beranda | `index.html` | ✅ Berfungsi |
 | Katalog | `katalog.html` | ✅ Berfungsi |
 | Detail Produk | `detail-produk.html` | ✅ Berfungsi |
@@ -36,7 +36,7 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 
 ### B. Link Produk (Beranda dan Katalog ke Detail Produk)
 | Link | Tujuan | Status |
-| :--- | :--- | :--- |
+| :--- | :--- |
 | Lihat detail - Piscok Coklat Klasik | `detail-produk.html?produk=coklat` | ✅ Berfungsi, data muncul sesuai |
 | Lihat detail - Piscok Keju | `detail-produk.html?produk=keju` | ✅ Berfungsi, data muncul sesuai |
 | Lihat detail - Piscok Matcha | `detail-produk.html?produk=matcha` | ✅ Berfungsi, data muncul sesuai |
@@ -76,7 +76,7 @@ Audit dilakukan dengan mengklik satu per satu semua link di browser.
 ## 5. Cara Menjalankan
 
 1. Buka folder proyek di VS Code.
-2. Klik kanan `index.html`, lalu pilih Open with Live Server, atau buka filenya langsung di browser.
+2. Klik kanan `index.html`, lalu pilih Open with Live Server. Wajib lewat server lokal karena katalog mengambil data JSON dengan `fetch()`, dibuka langsung lewat `file:///` akan gagal.
 3. Perlu koneksi internet karena Tailwind CSS dimuat lewat CDN.
 4. Halaman admin dibuka dari `admin/login.html`.
 
@@ -120,7 +120,6 @@ Catatan admin:
 3. **Accordion FAQ:** Pada `kontak.html` terdapat accordion FAQ berisi 4 pertanyaan yang dapat dibuka dan ditutup dengan klik.
 4. **Review menyeluruh:** Seluruh 10 halaman dicek ulang satu per satu di browser, termasuk navigasi, mode gelap, modal, dan accordion. Semua berfungsi.
 
-
 ## 9. Minggu 9: JavaScript Lanjutan - Komponen Interaktif & Integrasi Proyek
 
 1. **Komponen interaktif terintegrasi di 10 halaman:** Modal konfirmasi hapus (`admin/produk.html`), tab info produk (`detail-produk.html`), accordion FAQ eksklusif (`kontak.html`, hanya satu jawaban terbuka dalam satu waktu), menu hamburger untuk tampilan HP, dan mode gelap yang tersimpan di `localStorage`, semuanya berfungsi konsisten di 5 halaman publik dan 5 halaman admin.
@@ -131,9 +130,9 @@ Catatan admin:
     git add .
     git commit -m "Minggu 9: JavaScript lanjutan - komponen interaktif dan integrasi proyek"
 
-    Commit tercatat sebagai HEAD dengan hash `3cd6b1b`.
+    Commit tercatat sebagai HEAD dengan hash `3cd6b1b`. Bukti gambarnya ada di file `bukti-git-log-minggu9.jpeg`.
 
-    ## 10. Minggu 10: Array of Objects, Fetch API, dan Katalog Dinamis
+## 10. Minggu 10: Array of Objects, Fetch API, dan Katalog Dinamis
 
 1. **Data produk dipisah ke file JSON:** Data 5 produk yang sebelumnya ditulis sebagai HTML manual di `katalog.html` kini disimpan sebagai array of objects di `assets/data/produk.json`. Setiap produk memiliki `id`, `nama`, `kategori`, `harga`, `gambar`, `alt`, `deskripsi`, dan `label`.
 2. **Render list otomatis:** Function `renderProduk(daftar)` di `assets/js/main.js` membangun kartu produk secara otomatis dengan `map()` dan `join()`, sehingga menambah produk cukup dengan menambah data di file JSON tanpa copy-paste HTML.
@@ -148,4 +147,4 @@ Catatan admin:
     git commit -m "Minggu 10: Katalog dinamis dari JSON dengan search, filter, dan sort harga"
     git log -1 --oneline
 
-    Commit tercatat sebagai HEAD dengan hash `.......`.
+    Commit tercatat sebagai HEAD dengan hash `6c54de8`. Bukti gambarnya ada di file `bukti-git-log-minggu10.png`.
