@@ -141,26 +141,75 @@ function initValidasiForm() {
   });
 }
 initValidasiForm();
-function initPencarianProduk() {
-  const input = document.getElementById('cari-produk');
-  if (!input) return;
-  const kartu = document.querySelectorAll('#judul-produk ~ div article');
-  const info = document.getElementById('hasil-cari');
-  input.addEventListener('input', () => {
-    const kata = input.value.trim().toLowerCase();
-    let tampil = 0;
-    kartu.forEach((item) => {
-      const cocok = item.textContent.toLowerCase().includes(kata);
-      item.style.display = cocok ? '' : 'none';
-      if (cocok) tampil++;
-    });
-    info.textContent = kata === '' ? '' :
-      tampil > 0 ? 'Menampilkan ' + tampil + ' produk' : 'Produk tidak ditemukan, coba kata lain.';
-  });
-}
-document.addEventListener('DOMContentLoaded', initPencarianProduk);
+// --- 7. KATALOG DINAMIS: FETCH JSON + SEARCH + FILTER + SORT ---
+let dataProduk = [];
 
-// --- 7. DETAIL PRODUK (detail-produk.html?produk=...) ---
+function formatRupiah(angka) {
+  return 'Rp' + angka.toLocaleString('id-ID');
+}
+
+function renderProduk(daftar) {
+  const wadah = document.getElementById('daftar-produk');
+  const info = document.getElementById('hasil-cari');
+  if (!wadah) return;
+
+  if (daftar.length === 0) {
+    wadah.innerHTML = '<p>Produk tidak ditemukan, coba kata lain.</p>';
+  } else {
+    wadah.innerHTML = daftar.map(function (p) {
+      return `
+        <article id="${p.id}" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
+          ${p.label ? `<span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-amber-950 mb-2">${p.label}</span>` : ''}
+          <h4 class="text-lg font-semibold font-serif mb-2">${p.nama}</h4>
+          <img src="${p.gambar}" alt="${p.alt}" class="w-full h-48 object-cover">
+          <p>${p.deskripsi}</p>
+          <p class="font-bold mt-2">${formatRupiah(p.harga)}</p>
+          <p><a href="detail-produk.html?produk=${p.id}" class="font-semibold">Lihat detail</a></p>
+        </article>`;
+    }).join('');
+  }
+
+  if (info) info.textContent = 'Menampilkan ' + daftar.length + ' produk';
+}
+
+function terapkanFilter() {
+  const kata = document.getElementById('cari-produk').value.trim().toLowerCase();
+  const kategori = document.getElementById('filter-kategori').value;
+  const sort = document.getElementById('sort-harga').value;
+
+  let hasil = dataProduk.filter(function (p) {
+    const cocokKata = p.nama.toLowerCase().includes(kata) || p.deskripsi.toLowerCase().includes(kata);
+    const cocokKategori = kategori === 'semua' || p.kategori === kategori;
+    return cocokKata && cocokKategori;
+  });
+
+ if (sort === 'termurah') hasil = [...hasil].sort(function (a, b) { return a.harga - b.harga; });
+if (sort === 'termahal') hasil = [...hasil].sort(function (a, b) { return b.harga - a.harga; });
+
+  renderProduk(hasil);
+}
+
+async function initKatalogDinamis() {
+  const wadah = document.getElementById('daftar-produk');
+  if (!wadah) return;
+
+  try {
+    const respon = await fetch('assets/data/produk.json');
+    if (!respon.ok) throw new Error('Gagal mengambil data produk');
+    dataProduk = await respon.json();
+    renderProduk(dataProduk);
+
+    document.getElementById('cari-produk').addEventListener('input', terapkanFilter);
+    document.getElementById('filter-kategori').addEventListener('change', terapkanFilter);
+    document.getElementById('sort-harga').addEventListener('change', terapkanFilter);
+  } catch (error) {
+    console.error(error);
+    wadah.innerHTML = '<p>Data produk gagal dimuat.</p>';
+  }
+}
+initKatalogDinamis();
+
+// --- 8. DETAIL PRODUK (detail-produk.html?produk=...) ---
 const DATA_PRODUK = {
   coklat:    { nama: 'Piscok Coklat Klasik', harga: 'Rp10.000', badge: 'Terlaris', foto: 'images/piscok_coklat.jpg', alt: 'Piscok coklat klasik dengan lapisan cokelat lumer', deskripsi: 'Pisang cokelat klasik dengan lapisan cokelat lumer.' },
   keju:      { nama: 'Piscok Keju', harga: 'Rp12.000', badge: 'Favorit', foto: 'images/piscok_keju.jpg', alt: 'Piscok dengan taburan keju parut', deskripsi: 'Perpaduan cokelat dan keju yang gurih manis.' },

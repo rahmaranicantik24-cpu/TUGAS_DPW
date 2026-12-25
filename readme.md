@@ -132,3 +132,20 @@ Catatan admin:
     git commit -m "Minggu 9: JavaScript lanjutan - komponen interaktif dan integrasi proyek"
 
     Commit tercatat sebagai HEAD dengan hash `3cd6b1b`.
+
+    ## 10. Minggu 10: Array of Objects, Fetch API, dan Katalog Dinamis
+
+1. **Data produk dipisah ke file JSON:** Data 5 produk yang sebelumnya ditulis sebagai HTML manual di `katalog.html` kini disimpan sebagai array of objects di `assets/data/produk.json`. Setiap produk memiliki `id`, `nama`, `kategori`, `harga`, `gambar`, `alt`, `deskripsi`, dan `label`.
+2. **Render list otomatis:** Function `renderProduk(daftar)` di `assets/js/main.js` membangun kartu produk secara otomatis dengan `map()` dan `join()`, sehingga menambah produk cukup dengan menambah data di file JSON tanpa copy-paste HTML.
+3. **Search real-time:** Kolom pencarian menyaring produk saat pengguna mengetik, menggunakan `filter()`, `includes()`, dan `toLowerCase()` di kedua sisi perbandingan agar pencarian tidak sensitif huruf besar/kecil.
+4. **Filter kategori:** Dropdown kategori (Klasik, Gurih, Premium, Buah) menyaring produk berdasarkan field `kategori`, memakai ulang function `renderProduk` yang sama.
+5. **Sort harga:** Produk dapat diurutkan dari termurah atau termahal dengan `sort()`. Array disalin dulu dengan spread operator `[...hasil]` agar urutan data asli tidak ikut berubah (mutasi).
+6. **Fetch API dengan async/await:** Data diambil dari file JSON menggunakan `fetch()` di dalam function `async initKatalogDinamis()`, dilengkapi `try...catch` dan pesan error yang jelas apabila data gagal dimuat. Hasil pencarian kosong juga menampilkan pesan "Produk tidak ditemukan, coba kata lain."
+7. **Review menyeluruh:** Fitur search, filter, dan sort diuji satu per satu di browser. Search "keju" menampilkan 1 produk, filter Premium menampilkan Piscok Matcha dan Piscok Tiramisu, dan sort termurah menempatkan Piscok Coklat Klasik (Rp10.000) di posisi teratas. Semua berfungsi.
+8. **Commit Minggu 10:**
+
+    git add katalog.html assets/js/main.js assets/data/produk.json readme.md
+    git commit -m "Minggu 10: Katalog dinamis dari JSON dengan search, filter, dan sort harga"
+    git log -1 --oneline
+
+    Commit tercatat sebagai HEAD dengan hash `.......`.

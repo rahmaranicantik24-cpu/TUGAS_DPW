@@ -1,0 +1,52 @@
+[
+  {
+    "id": "coklat",
+    "nama": "Piscok Coklat Klasik",
+    "kategori": "klasik",
+    "harga": 10000,
+    "gambar": "images/piscok_coklat.jpg",
+    "alt": "Piscok coklat klasik dengan lapisan cokelat lumer",
+    "deskripsi": "Pisang cokelat klasik dengan lapisan cokelat lumer.",
+    "label": "Terlaris"
+  },
+  {
+    "id": "keju",
+    "nama": "Piscok Keju",
+    "kategori": "gurih",
+    "harga": 12000,
+    "gambar": "images/piscok_keju.jpg",
+    "alt": "Piscok dengan taburan keju parut",
+    "deskripsi": "Perpaduan cokelat dan keju yang gurih manis.",
+    "label": "Favorit"
+  },
+  {
+    "id": "matcha",
+    "nama": "Piscok Matcha",
+    "kategori": "premium",
+    "harga": 15000,
+    "gambar": "images/piscok_matcha.jpg",
+    "alt": "Piscok dengan lelehan saus matcha",
+    "deskripsi": "Isian matcha yang lembut dan wangi.",
+    "label": ""
+  },
+  {
+    "id": "strawbery",
+    "nama": "Piscok Strawberry",
+    "kategori": "buah",
+    "harga": 14000,
+    "gambar": "images/piscok_strawberry.jpg",
+    "alt": "Piscok dengan saus strawberry merah muda",
+    "deskripsi": "Saus strawberry manis dengan garis cokelat di atasnya.",
+    "label": ""
+  },
+  {
+    "id": "tiramisu",
+    "nama": "Piscok Tiramisu",
+    "kategori": "premium",
+    "harga": 15000,
+    "gambar": "images/piscok_tiramisu.jpg",
+    "alt": "Piscok dengan saus tiramisu",
+    "deskripsi": "Rasa tiramisu yang creamy dan manis pas.",
+    "label": "Baru"
+  }
+]

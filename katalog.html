@@ -35,49 +35,36 @@
 
     <section aria-labelledby="judul-produk">
       <h3 id="judul-produk" class="text-xl md:text-2xl font-semibold font-serif mb-4">Daftar Produk</h3>
-      <label for="cari-produk" class="block font-semibold mb-2">Cari produk</label>
-<input id="cari-produk" type="search" placeholder="Ketik nama rasa, misalnya keju"
-       class="w-full sm:w-80 rounded-lg border-2 border-amber-700 px-3 py-2 mb-6 text-stone-900">
-<p id="hasil-cari" class="mb-4" aria-live="polite"></p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article id="coklat" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
-          <span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-amber-950 mb-2">Terlaris</span>
-          <h4 class="text-lg font-semibold font-serif mb-2">Piscok Coklat Klasik</h4>
-          <img src="images/piscok_coklat.jpg" alt="Piscok coklat klasik dengan lapisan cokelat lumer" class="w-full h-48 object-cover">
-          <p>Pisang cokelat klasik dengan lapisan cokelat lumer.</p>
-          <p><a href="detail-produk.html?produk=coklat" class="font-semibold">Lihat detail</a></p>
-        </article>
+            <div class="flex flex-wrap gap-4 mb-6">
+        <div>
+          <label for="cari-produk" class="block font-semibold mb-2">Cari produk</label>
+          <input id="cari-produk" type="search" placeholder="Ketik nama rasa, misalnya keju"
+                 class="w-full sm:w-80 rounded-lg border-2 border-amber-700 px-3 py-2 text-stone-900">
+        </div>
 
-        <article id="keju" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
-          <span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-amber-950 mb-2">Favorit</span>
-          <h4 class="text-lg font-semibold font-serif mb-2">Piscok Keju</h4>
-          <img src="images/piscok_keju.jpg" alt="Piscok dengan taburan keju parut" class="w-full h-48 object-cover">
-          <p>Perpaduan cokelat dan keju yang gurih manis.</p>
-          <p><a href="detail-produk.html?produk=keju" class="font-semibold">Lihat detail</a></p>
-        </article>
+        <div>
+          <label for="filter-kategori" class="block font-semibold mb-2">Kategori</label>
+          <select id="filter-kategori" class="rounded-lg border-2 border-amber-700 px-3 py-2 text-stone-900">
+            <option value="semua">Semua kategori</option>
+            <option value="klasik">Klasik</option>
+            <option value="gurih">Gurih</option>
+            <option value="buah">Buah</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
 
-        <article id="matcha" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
-          <h4 class="text-lg font-semibold font-serif mb-2">Piscok Matcha</h4>
-          <img src="images/piscok_matcha.jpg" alt="Piscok dengan lelehan saus matcha" class="w-full h-48 object-cover">
-          <p>Isian matcha yang lembut dan wangi.</p>
-          <p><a href="detail-produk.html?produk=matcha" class="font-semibold">Lihat detail</a></p>
-        </article>
-
-        <article id="strawbery" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
-          <h4 class="text-lg font-semibold font-serif mb-2">Piscok Strawberry</h4>
-          <img src="images/piscok_strawberry.jpg" alt="Piscok dengan saus strawberry merah muda" class="w-full h-48 object-cover">
-          <p>Saus strawberry manis dengan garis cokelat di atasnya.</p>
-          <p><a href="detail-produk.html?produk=strawbery" class="font-semibold">Lihat detail</a></p>
-        </article>
-
-        <article id="tiramisu" class="hover:-translate-y-1 hover:shadow-xl transition duration-300">
-          <span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-amber-950 mb-2">Baru</span>
-          <h4 class="text-lg font-semibold font-serif mb-2">Piscok Tiramisu</h4>
-          <img src="images/piscok_tiramisu.jpg" alt="Piscok dengan saus tiramisu" class="w-full h-48 object-cover">
-          <p>Rasa tiramisu yang creamy dan manis pas.</p>
-          <p><a href="detail-produk.html?produk=tiramisu" class="font-semibold">Lihat detail</a></p>
-        </article>
+        <div>
+          <label for="sort-harga" class="block font-semibold mb-2">Urutkan harga</label>
+          <select id="sort-harga" class="rounded-lg border-2 border-amber-700 px-3 py-2 text-stone-900">
+            <option value="default">Default</option>
+            <option value="termurah">Termurah dulu</option>
+            <option value="termahal">Termahal dulu</option>
+          </select>
+        </div>
       </div>
+
+      <p id="hasil-cari" class="mb-4" aria-live="polite"></p>
+      <div id="daftar-produk" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <section aria-labelledby="judul-harga">
