@@ -106,5 +106,35 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/rakit-box.js"></script>
+ <button type="button" id="salinWA"
+style="position:fixed;left:16px;bottom:16px;z-index:9999;padding:10px 16px;border:0;border-radius:8px;background:#5a2e14;color:#fff !important;-webkit-text-fill-color:#fff !important;font-weight:bold"></button>
+  Salin nomor WA
+</button>
+<script>
+  document.getElementById('salinWA').onclick = async function () {
+    await navigator.clipboard.writeText('+62 857-5376-9175');
+    this.textContent = 'Nomor tersalin ✓';
+    setTimeout(() => this.textContent = 'Salin nomor WA', 2000);
+  };
+</script>
+<script>
+(function () {
+  const TOTAL = 5; // jumlah semua produk
+  function ubah() {
+    const jalan = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+    let el;
+    while ((el = jalan.nextNode())) {
+      const cocok = el.textContent.trim().match(/^Menampilkan\s+(\d+)\s+produk\.?$/);
+      if (cocok) {
+        el.textContent = 'Menampilkan ' + cocok[1] + ' dari ' + TOTAL + ' produk';
+        break;
+      }
+    }
+  }
+  new MutationObserver(ubah).observe(document.body, { childList: true, subtree: true, characterData: true });
+  ubah();
+})();
+</script>
 </body>
 </html>

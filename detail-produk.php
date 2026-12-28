@@ -1,26 +1,34 @@
 <?php
 require_once 'functions.php';
-require_once 'data-produk.php';
+require_once __DIR__ . '/includes/data-produk.php';
 
-$idProduk = $_GET['produk'] ?? 'coklat';
-
-// Cari produknya di data-produk.php
-$produk = null;
-foreach ($semuaProduk as $item) {
-    if ($item['id'] === $idProduk) {
-        $produk = $item;
-        break;
-    }
-}
-if ($produk === null) {
-    $produk = $semuaProduk[0];
-    $idProduk = $produk['id'];
+if (isset($_GET['id'])) {
+    $stmt = $pdo->prepare(
+        "SELECT id, label, nama_produk AS nama, kategori, gambar, alt,
+                deskripsi, harga, isi, stok
+         FROM produk WHERE id = ?"
+    );
+    $stmt->execute([$_GET['id']]);
+    $produk = $stmt->fetch(PDO::FETCH_ASSOC);
+} else {
+    $produk = $semuaProduk[0] ?? false;
 }
 
-$pesanWA = urlencode("Halo, saya mau pesan " . $produk['nama']);
-
-$judulHalaman = $produk['nama'];
 $halamanAktif = "detail-produk.php";
+
+if (!$produk) {
+    http_response_code(404);
+    $judulHalaman = "Produk tidak ditemukan";
+    include 'includes/header.php';
+    echo '<h2>Produk tidak ditemukan</h2>';
+    echo '<p><a href="katalog.php">Kembali ke Katalog</a></p>';
+    include 'includes/footer.php';
+    exit;
+}
+
+$idProduk = $produk['id'];
+$pesanWA = urlencode("Halo, saya mau pesan " . $produk['nama']);
+$judulHalaman = $produk['nama'];
 include 'includes/header.php';
 ?>
 
@@ -68,9 +76,9 @@ include 'includes/header.php';
       <h3 id="judul-lain" class="text-xl md:text-2xl font-semibold font-serif mb-4">Produk Lainnya</h3>
       <ul class="flex flex-wrap gap-3 list-none pl-0">
         <?php foreach ($semuaProduk as $lain): ?>
-          <?php if ($lain['id'] !== $idProduk): ?>
+          <?php if ($lain['id'] != $idProduk): ?>
             <li>
-              <a href="detail-produk.php?produk=<?= $lain['id'] ?>" class="inline-block rounded-lg border-2 border-amber-900 px-4 py-2 font-semibold no-underline hover:bg-amber-900 hover:text-white transition duration-200 dark:border-amber-200 dark:text-amber-200"><?= $lain['nama'] ?></a>
+              <a href="detail-produk.php?id=<?= $lain['id'] ?>" class="inline-block rounded-lg border-2 border-amber-900 px-4 py-2 font-semibold no-underline hover:bg-amber-900 hover:text-white transition duration-200 dark:border-amber-200 dark:text-amber-200"><?= $lain['nama'] ?></a>
             </li>
           <?php endif; ?>
         <?php endforeach; ?>

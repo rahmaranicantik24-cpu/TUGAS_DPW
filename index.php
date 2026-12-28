@@ -1,6 +1,6 @@
 <?php
 require_once 'functions.php';
-require_once 'data-produk.php';
+require_once __DIR__ . '/includes/data-produk.php';
 
 $keunggulan = [
     "Pisang pilihan, matang sempurna",
@@ -9,7 +9,7 @@ $keunggulan = [
 ];
 
 // Produk favorit: ambil coklat, keju, tiramisu dari data-produk.php
-$idFavorit = ['coklat', 'keju', 'tiramisu'];
+$idFavorit = [ 1,  2, 5];
 $produkFavorit = array_filter($semuaProduk, fn($p) => in_array($p['id'], $idFavorit));
 
 $judulHalaman = "Beranda";
@@ -42,7 +42,7 @@ include 'includes/header.php';
             <img src="<?= htmlspecialchars($produk['gambar']) ?>" alt="<?= htmlspecialchars($produk['alt']) ?>" class="w-full h-48 object-cover" loading="lazy">
             <p><?= htmlspecialchars($produk['deskripsi']) ?></p>
             <p class="font-bold"><?= formatRupiah($produk['harga']) ?></p>
-            <p><a href="detail-produk.php?produk=<?= urlencode($produk['id']) ?>" class="font-semibold">Lihat detail</a></p>
+            <p><a href="detail-produk.php?id=<?= urlencode($produk['id']) ?>" class="font-semibold">Lihat detail</a></p>
           </article>
         <?php endforeach; ?>
       </div>

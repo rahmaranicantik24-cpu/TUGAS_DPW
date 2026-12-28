@@ -1,5 +1,5 @@
 <?php
-require_once 'data-produk.php';
+require_once __DIR__ . '/includes/data-produk.php';
 
 $jumlahRasa = count($semuaProduk);
 

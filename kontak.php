@@ -1,5 +1,5 @@
 <?php
-require_once 'data-produk.php';
+require_once __DIR__ . '/includes/data-produk.php';
 
 $noWA = "6285753769175";
 $noWATampil = "085753769175";
@@ -86,7 +86,7 @@ include 'includes/header.php';
           <?php if ($error !== ''): ?>
             <p class="text-red-600 font-semibold"><?= $error ?></p>
           <?php endif; ?>
-          <button type="submit" class="rounded-lg bg-amber-900 px-6 py-2 font-bold text-white hover:bg-amber-500 hover:text-amber-950 transition duration-200">Kirim</button>
+          <button style="color:#fff !important;-webkit-text-fill-color:#fff !important" type="submit" class="rounded-lg bg-amber-900 px-6 py-2 font-bold text-white hover:bg-amber-500 hover:text-amber-950 transition duration-200">Kirim</button>
         </fieldset>
       </form>
     </section>
