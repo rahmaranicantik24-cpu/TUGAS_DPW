@@ -1,6 +1,6 @@
 <?php
 require_once 'functions.php';
-require_once 'data-produk.php';
+require_once 'koneksi.php';
 
 $cari = trim($_GET['cari'] ?? '');
 $kategori = $_GET['kategori'] ?? 'semua';
@@ -14,11 +14,38 @@ if (!in_array($urut, ['default', 'termurah', 'termahal'], true)) {
     $urut = 'default';
 }
 
-$produkTampil = array_filter($semuaProduk, function ($produk) use ($cari, $kategori) {
-    $cocokCari = $cari === '' || stripos($produk['nama'], $cari) !== false;
-    $cocokKategori = $kategori === 'semua' || $produk['kategori'] === $kategori;
-    return $cocokCari && $cocokKategori;
-});
+// Ambil semua produk dari database (buat hitungan total & tabel harga)
+$stmtSemua = $pdo->query(
+    "SELECT id, nama_produk AS nama, kategori, harga, stok, gambar, deskripsi,
+            nama_produk AS alt, '1 porsi' AS isi
+     FROM produk"
+);
+$semuaProduk = $stmtSemua->fetchAll(PDO::FETCH_ASSOC);
+
+// Filter kategori lewat PDO dengan prepared statement
+if ($kategori === 'semua') {
+    $stmt = $pdo->query(
+        "SELECT id, nama_produk AS nama, kategori, harga, stok, gambar, deskripsi,
+                nama_produk AS alt, '1 porsi' AS isi
+         FROM produk"
+    );
+    $produkTampil = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} else {
+    $stmt = $pdo->prepare(
+        "SELECT id, nama_produk AS nama, kategori, harga, stok, gambar, deskripsi,
+                nama_produk AS alt, '1 porsi' AS isi
+         FROM produk WHERE kategori = ?"
+    );
+    $stmt->execute([$kategori]);
+    $produkTampil = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// Pencarian nama tetap disaring di PHP dari hasil query di atas
+if ($cari !== '') {
+    $produkTampil = array_filter($produkTampil, function ($produk) use ($cari) {
+        return stripos($produk['nama'], $cari) !== false;
+    });
+}
 
 if ($urut === 'termurah') {
     usort($produkTampil, fn($a, $b) => $a['harga'] <=> $b['harga']);
@@ -65,7 +92,7 @@ include 'includes/header.php';
         </div>
 
         <div class="flex items-end gap-2">
-          <button type="submit" class="rounded-lg bg-amber-900 px-5 py-2.5 font-bold text-white hover:bg-amber-500 hover:text-amber-950 transition duration-200">Terapkan</button>
+          <button type="submit" style="color:#fff !important;-webkit-text-fill-color:#fff !important" class="rounded-lg bg-amber-900 px-5 py-2.5 font-bold text-white hover:bg-amber-500 hover:text-amber-950 transition duration-200">Terapkan</button>
           <a href="katalog.php" class="rounded-lg border-2 border-amber-900 px-5 py-2 font-bold text-amber-900 no-underline hover:bg-amber-900 hover:text-white transition duration-200 dark:border-amber-200 dark:text-amber-200">Reset</a>
         </div>
       </form>
