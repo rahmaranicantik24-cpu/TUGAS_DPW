@@ -148,3 +148,25 @@ Catatan admin:
     git log -1 --oneline
 
     Commit tercatat sebagai HEAD dengan hash `6c54de8`. Bukti gambarnya ada di file `bukti-git-log-minggu10.png`.
+    ## 11. Minggu 11: PHP
+
+Halaman publik diubah ke PHP (`index.php`, `katalog.php`, `detail-produk.php`, `tentang.php`, `kontak.php`) dengan header dan footer terpisah di folder `includes`, serta function di `functions.php`.
+
+## 12. Minggu 12: Database
+
+Database `db_piscok_lumer` dengan tabel `produk` berisi 5 produk, diekspor ke file `.sql`.
+
+## 13. Minggu 13: Koneksi PDO
+
+- Koneksi database di `includes/koneksi.php`, data produk diambil lewat `includes/data-produk.php`.
+- Kolom `label`, `alt`, dan `isi` ditambahkan ke tabel `produk`.
+- Detail produk dinamis dengan `?id=` memakai prepared statement, dan menampilkan "Produk tidak ditemukan" jika ID tidak ada.
+- Filter kategori memakai prepared statement.
+- Commit: `bdf051f`.
+
+### Cara Menjalankan (versi PHP)
+
+1. Salin folder proyek ke `C:\laragon\www\TUGAS_DPW`.
+2. Nyalakan Apache dan MySQL di Laragon.
+3. Impor `db_piscok_lumer.sql`.
+4. Buka `localhost/TUGAS_DPW/index.php`.
