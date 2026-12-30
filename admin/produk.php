@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/proteksi.php';
 require '../includes/koneksi.php';
 
 function e($teks) {
@@ -28,16 +29,17 @@ $daftarProduk = $pdo->query('SELECT * FROM produk ORDER BY id')->fetchAll(PDO::F
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-amber-50 text-gray-800">
+  <a href="logout.php" class="inline-block m-4 text-red-600 font-semibold">Logout</a>
   <div class="flex min-h-screen">
     <aside class="w-64 bg-amber-800 text-white p-6 hidden md:block">
       <h1 class="text-xl font-bold mb-1">Piscok Lumer</h1>
       <p class="text-amber-200 text-sm mb-8">Panel Admin</p>
       <nav class="space-y-2">
-        <a href="dashboard.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
+        <a href="produk.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
         <a href="produk.php" aria-current="page" class="block bg-amber-700 rounded-lg px-3 py-2 font-semibold">Produk</a>
         <a href="tambah-produk.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Tambah Produk</a>
         <a href="../index.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Lihat Website</a>
-        <a href="login.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
+        <a href="logout.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
       </nav>
     </aside>
 

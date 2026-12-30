@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/proteksi.php';
 require '../includes/koneksi.php';
 
 $daftarKategori = ['klasik', 'gurih', 'premium', 'buah'];
@@ -76,11 +77,11 @@ function e($teks) {
       <h1 class="text-xl font-bold mb-1">Piscok Lumer</h1>
       <p class="text-amber-200 text-sm mb-8">Panel Admin</p>
       <nav class="space-y-2">
-        <a href="dashboard.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
-        <a href="produk.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Produk</a>
+        <a href="produk.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Dashboard</a>
+        <a href="produk.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Produk</a>
         <a href="tambah-produk.php" aria-current="page" class="block bg-amber-700 rounded-lg px-3 py-2 font-semibold">Tambah Produk</a>
         <a href="../index.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Lihat Website</a>
-        <a href="login.html" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
+        <a href="logout.php" class="block hover:bg-amber-700 rounded-lg px-3 py-2">Keluar</a>
       </nav>
     </aside>
 
@@ -128,7 +129,7 @@ function e($teks) {
         </div>
         <div class="flex gap-2 pt-2">
           <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-5 py-2 rounded-lg">Simpan Produk</button>
-          <a href="produk.html" class="bg-white border border-gray-300 font-semibold px-5 py-2 rounded-lg">Batal</a>
+          <a href="produk.php" class="bg-white border border-gray-300 font-semibold px-5 py-2 rounded-lg">Batal</a>
         </div>
       </form>
     </main>

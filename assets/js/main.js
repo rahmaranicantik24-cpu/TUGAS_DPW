@@ -1,4 +1,4 @@
-// === Piscok Lumer - main.js ===
+﻿// === Piscok Lumer - main.js ===
 // 1. Mode gelap, 2. Modal konfirmasi Hapus, 3. Accordion FAQ
 
 // --- 1. MODE GELAP ---
@@ -214,7 +214,7 @@ const DATA_PRODUK = {
   coklat:    { nama: 'Piscok Coklat Klasik', harga: 'Rp10.000', badge: 'Terlaris', foto: 'images/piscok_coklat.jpg', alt: 'Piscok coklat klasik dengan lapisan cokelat lumer', deskripsi: 'Pisang cokelat klasik dengan lapisan cokelat lumer.' },
   keju:      { nama: 'Piscok Keju', harga: 'Rp12.000', badge: 'Favorit', foto: 'images/piscok_keju.jpg', alt: 'Piscok dengan taburan keju parut', deskripsi: 'Perpaduan cokelat dan keju yang gurih manis.' },
   matcha:    { nama: 'Piscok Matcha', harga: 'Rp15.000', badge: '', foto: 'images/piscok_matcha.jpg', alt: 'Piscok dengan lelehan saus matcha', deskripsi: 'Isian matcha yang lembut dan wangi.' },
-  strawbery: { nama: 'Piscok Strawberry', harga: 'Rp14.000', badge: '', foto: 'images/piscok_strawberry.jpg', alt: 'Piscok dengan saus strawberry merah muda', deskripsi: 'Saus strawberry manis dengan garis cokelat di atasnya.' },
+  strawberry: { nama: 'Piscok Strawberry', harga: 'Rp14.000', badge: '', foto: 'images/piscok_strawberry.jpg', alt: 'Piscok dengan saus strawberry merah muda', deskripsi: 'Saus strawberry manis dengan garis cokelat di atasnya.' },
   tiramisu:  { nama: 'Piscok Tiramisu', harga: 'Rp15.000', badge: 'Baru', foto: 'images/piscok_tiramisu.jpg', alt: 'Piscok dengan saus tiramisu', deskripsi: 'Rasa tiramisu yang creamy dan manis pas.' }
 };
 
